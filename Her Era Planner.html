@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Soft Life System ✦ For the Ambitious Woman</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --terra:#B87C6A;--terra-light:#E8D0C8;--terra-soft:#FAF1ED;--terra-mid:#D4A89A;
+  --cream:#F9F5F0;--ink:#2A2320;--ink2:#5C4F4A;--ink3:#9C8880;
+  --border:#E5DDD8;--card:#FFFFFF;--bg:#F9F5F0;
+}
+body{font-family:'DM Sans',sans-serif;font-weight:300;background:var(--bg);color:var(--ink);min-height:100vh;}
+.serif{font-family:'Cormorant Garamond',serif;}
+
+/* ── LAYOUT ── */
+.shell{display:flex;min-height:100vh;}
+.sidebar{width:220px;min-height:100vh;background:#fff;border-right:1px solid var(--border);padding:2rem 0;position:fixed;top:0;left:0;overflow-y:auto;z-index:100;}
+.main{margin-left:220px;padding:2.5rem 2rem 4rem;max-width:800px;}
+
+/* ── SIDEBAR ── */
+.brand{padding:0 1.5rem 1.5rem;border-bottom:1px solid var(--border);margin-bottom:1rem;}
+.brand-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;letter-spacing:.08em;color:var(--ink);}
+.brand-sub{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-top:2px;}
+.brand-stars{color:var(--terra-mid);font-size:11px;margin-bottom:6px;}
+
+.nav-section{padding:0 1rem;margin-bottom:.25rem;}
+.nav-label{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);padding:.5rem .5rem .25rem;display:block;}
+.nav-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:12.5px;color:var(--ink2);transition:all .15s;border:none;background:none;width:100%;text-align:left;}
+.nav-item:hover{background:var(--terra-soft);color:var(--terra);}
+.nav-item.active{background:var(--terra-soft);color:var(--terra);font-weight:400;}
+.nav-item .nav-icon{font-size:14px;width:18px;text-align:center;}
+
+/* ── PAGE HEADER ── */
+.page-header{margin-bottom:2rem;}
+.page-header-eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin-bottom:6px;}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--ink);line-height:1.2;}
+.page-quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--ink2);line-height:1.7;margin-top:.75rem;padding-left:1rem;border-left:2px solid var(--terra-mid);}
+.divider{height:1px;background:var(--border);margin:1.5rem 0;}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1rem;}
+.card-label{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px;}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:var(--ink);margin-bottom:1rem;}
+.card-quote{background:var(--terra-soft);border-radius:10px;padding:1rem 1.25rem;margin-bottom:1rem;font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:var(--ink2);line-height:1.7;}
+
+/* ── GRID ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;margin-bottom:1rem;}
+
+/* ── STAT CARDS ── */
+.stat{background:var(--terra-soft);border-radius:10px;padding:1rem;text-align:center;}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--ink);}
+.stat-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-top:2px;}
+.stat-sub{font-size:11px;color:var(--terra);margin-top:1px;}
+
+/* ── HABIT ROWS ── */
+.habit-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer;}
+.habit-row:last-child{border-bottom:none;}
+.h-check{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--terra-mid);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;transition:all .2s;}
+.habit-row.done .h-check{background:var(--terra);border-color:var(--terra);color:#fff;}
+.h-text{font-size:13.5px;color:var(--ink);flex:1;}
+.habit-row.done .h-text{color:var(--ink3);text-decoration:line-through;}
+.h-tag{font-size:10px;padding:2px 9px;border-radius:99px;background:var(--terra-soft);color:var(--terra);}
+
+/* ── TASKS ── */
+.task-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer;}
+.task-row:last-child{border-bottom:none;}
+.t-box{width:17px;height:17px;border-radius:4px;border:1.5px solid var(--terra-mid);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:9px;color:transparent;transition:all .2s;}
+.task-row.done .t-box{background:var(--terra);border-color:var(--terra);color:#fff;}
+.t-name{font-size:13.5px;color:var(--ink);}
+.task-row.done .t-name{color:var(--ink3);text-decoration:line-through;}
+.t-meta{font-size:11px;color:var(--ink3);margin-top:2px;}
+.priority{font-size:10px;padding:2px 9px;border-radius:99px;margin-left:auto;flex-shrink:0;}
+.p-high{background:var(--terra-soft);color:var(--terra);}
+.p-med{background:#F2F0EE;color:var(--ink3);}
+
+/* ── PROGRESS ── */
+.prog-wrap{margin-top:10px;}
+.prog-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);margin-bottom:4px;}
+.prog-track{height:5px;background:var(--terra-light);border-radius:99px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:99px;background:var(--terra);transition:width .4s;}
+
+/* ── GOAL ROWS ── */
+.goal-row{padding:10px 0;border-bottom:1px solid var(--border);}
+.goal-row:last-child{border-bottom:none;}
+.goal-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;}
+.goal-name{font-size:13.5px;color:var(--ink);}
+.goal-pct{font-size:12px;color:var(--terra);}
+
+/* ── ROUTINE STEPS ── */
+.step-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);}
+.step-row:last-child{border-bottom:none;}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--terra-soft);border:1px solid var(--terra-mid);font-size:11px;color:var(--terra);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-text{font-size:13.5px;color:var(--ink);flex:1;}
+.step-time{font-size:11px;color:var(--ink3);}
+
+/* ── AFFIRMATION CARD ── */
+.affirmation-card{background:var(--terra-soft);border:1px solid var(--terra-light);border-radius:14px;padding:1.5rem;text-align:center;margin-bottom:1rem;}
+.affirmation-text{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:300;font-style:italic;color:var(--ink);line-height:1.7;}
+.affirmation-attr{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-top:.5rem;}
+
+/* ── MOOD PILLS ── */
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.pill{font-size:11.5px;padding:5px 13px;border-radius:99px;border:1px solid var(--border);color:var(--ink2);cursor:pointer;transition:all .15s;background:#fff;}
+.pill.on{background:var(--terra);border-color:var(--terra);color:#fff;}
+
+/* ── WATER DROPS ── */
+.drops{display:flex;gap:6px;flex-wrap:wrap;margin-top:.5rem;}
+.drop{width:30px;height:34px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:var(--terra-light);border:1px solid var(--terra-mid);cursor:pointer;transition:all .15s;}
+.drop.filled{background:#8BBDD9;border-color:#6AA8CC;}
+.drop-label{font-size:11px;color:var(--ink3);margin-top:6px;}
+
+/* ── TEXTAREA / INPUT ── */
+.era-input{width:100%;font-size:13px;font-family:'DM Sans',sans-serif;font-weight:300;color:var(--ink);background:#F7F4F1;border:1px solid var(--border);border-radius:10px;padding:10px 13px;resize:none;line-height:1.65;}
+.era-input::placeholder{color:var(--ink3);}
+.era-input:focus{outline:none;border-color:var(--terra-mid);}
+.input-label{font-size:11px;color:var(--ink3);margin-bottom:5px;display:block;}
+
+/* ── FINANCE TABLE ── */
+.fin-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
+.fin-row:last-child{border-bottom:none;}
+.fin-cat{color:var(--ink2);}
+.fin-amt{color:var(--ink);font-weight:400;}
+.fin-over{color:var(--terra);}
+
+/* ── SKINCARE STEPS ── */
+.skincare-section{margin-bottom:1.25rem;}
+.skincare-step-title{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:.5rem;margin-top:.75rem;}
+
+/* ── TRAVEL PACKING ── */
+.pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.pack-section-title{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:.5rem;}
+
+/* ── STYLE SWATCHES ── */
+.swatch-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--ink);}
+.swatch-row:last-child{border-bottom:none;}
+.swatch{width:22px;height:22px;border-radius:50%;flex-shrink:0;}
+
+/* ── WEEK DAYS ── */
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;}
+.day-col{font-size:10px;}
+.day-name{color:var(--ink3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;}
+.day-dot{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:10px;cursor:pointer;transition:all .15s;}
+.day-dot.filled{background:var(--terra);border-color:var(--terra);color:#fff;}
+.day-dot:hover{border-color:var(--terra);}
+
+/* ── SLEEP TRACKER ── */
+.sleep-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin-top:.5rem;}
+.sleep-bar-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.sleep-bar-track{width:20px;height:80px;background:var(--terra-light);border-radius:99px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;}
+.sleep-bar-fill{width:100%;border-radius:99px;background:var(--terra);transition:height .3s;}
+.sleep-day-label{font-size:9px;color:var(--ink3);}
+.sleep-hours{font-size:10px;color:var(--terra);}
+
+/* ── CTA BUTTON ── */
+.cta-btn{display:block;width:100%;text-align:center;background:var(--terra);color:#fff;border:none;border-radius:12px;padding:13px;font-size:12.5px;font-family:'DM Sans',sans-serif;letter-spacing:.1em;cursor:pointer;margin-top:1.25rem;transition:opacity .15s;}
+.cta-btn:hover{opacity:.88;}
+.cta-outline{background:transparent;color:var(--terra);border:1.5px solid var(--terra);margin-top:.5rem;}
+
+
+.editable{
+  cursor:text;
+  border-bottom:1px dashed var(--terra-mid);
+  min-width:60px;
+  display:inline-block;
+  outline:none;
+  color:var(--ink);
+  font-family:inherit;
+  font-size:inherit;
+  font-weight:inherit;
+  padding:0 2px;
+}
+.editable:empty:before{
+  content:attr(data-placeholder);
+  color:var(--ink3);
+  font-style:italic;
+  pointer-events:none;
+}
+.editable:focus{
+  border-bottom:1px solid var(--terra);
+  background:var(--terra-soft);
+  border-radius:3px;
+}
+
+/* ── SECTION VISIBILITY ── */
+.section{display:none;}
+.section.active{display:block;}
+
+/* ── STREAK BADGE ── */
+.streak-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--terra);background:var(--terra-soft);border:1px solid var(--terra-light);border-radius:99px;padding:4px 12px;}
+
+/* ── RESOURCE LINKS ── */
+.resource-link{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--ink2);}
+.resource-link:last-child{border-bottom:none;}
+.resource-dot{width:6px;height:6px;border-radius:50%;background:var(--terra-mid);flex-shrink:0;}
+
+/* ── MOBILE ── */
+.mob-nav{display:none;}
+@media(max-width:680px){
+  .sidebar{display:none;}
+  .main{margin-left:0;padding:1rem 1rem 5rem;}
+  .mob-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);z-index:200;overflow-x:auto;}
+  .mob-btn{flex:1;min-width:60px;padding:8px 4px;text-align:center;cursor:pointer;border:none;background:none;font-family:'DM Sans',sans-serif;}
+  .mob-btn .mi{font-size:16px;display:block;}
+  .mob-btn .ml{font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);}
+  .mob-btn.active .ml{color:var(--terra);}
+  .grid2{grid-template-columns:1fr;}
+  .pack-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="brand">
+    <div class="brand-stars">✦ ✦ ✦</div>
+    <div class="brand-name">Her Era</div>
+    <div class="brand-sub">Soft Life System</div>
+  </div>
+  <div class="nav-section">
+    <span class="nav-label">Overview</span>
+    <button class="nav-item active" onclick="show('home',this)"><span class="nav-icon">🏠</span>Dashboard</button>
+  </div>
+  <div class="nav-section">
+    <span class="nav-label">Productivity</span>
+    <button class="nav-item" onclick="show('planner',this)"><span class="nav-icon">📅</span>Planner</button>
+    <button class="nav-item" onclick="show('goals',this)"><span class="nav-icon">🎯</span>Goals</button>
+    <button class="nav-item" onclick="show('habits',this)"><span class="nav-icon">🔄</span>Habits & Routines</button>
+  </div>
+  <div class="nav-section">
+    <span class="nav-label">Mindset</span>
+    <button class="nav-item" onclick="show('growth',this)"><span class="nav-icon">🌱</span>Growth</button>
+    <button class="nav-item" onclick="show('affirmations',this)"><span class="nav-icon">✨</span>Affirmations</button>
+    <button class="nav-item" onclick="show('mindfulness',this)"><span class="nav-icon">🧘</span>Mindfulness</button>
+  </div>
+  <div class="nav-section">
+    <span class="nav-label">Health</span>
+    <button class="nav-item" onclick="show('nutrition',this)"><span class="nav-icon">🥗</span>Nutrition</button>
+    <button class="nav-item" onclick="show('fitness',this)"><span class="nav-icon">💪</span>Fitness</button>
+    <button class="nav-item" onclick="show('skincare',this)"><span class="nav-icon">🌸</span>Skincare</button>
+    <button class="nav-item" onclick="show('sleep',this)"><span class="nav-icon">🌙</span>Sleep</button>
+  </div>
+  <div class="nav-section">
+    <span class="nav-label">Life & Home</span>
+    <button class="nav-item" onclick="show('travel',this)"><span class="nav-icon">✈️</span>Travel</button>
+    <button class="nav-item" onclick="show('finances',this)"><span class="nav-icon">💰</span>Finances</button>
+    <button class="nav-item" onclick="show('style',this)"><span class="nav-icon">👗</span>Style</button>
+    <button class="nav-item" onclick="show('cleaning',this)"><span class="nav-icon">🏡</span>Cleaning</button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav">
+  <button class="mob-btn active" onclick="show('home',this)"><span class="mi">🏠</span><span class="ml">Home</span></button>
+  <button class="mob-btn" onclick="show('planner',this)"><span class="mi">📅</span><span class="ml">Planner</span></button>
+  <button class="mob-btn" onclick="show('goals',this)"><span class="mi">🎯</span><span class="ml">Goals</span></button>
+  <button class="mob-btn" onclick="show('habits',this)"><span class="mi">🔄</span><span class="ml">Habits</span></button>
+  <button class="mob-btn" onclick="show('affirmations',this)"><span class="mi">✨</span><span class="ml">Mind</span></button>
+  <button class="mob-btn" onclick="show('fitness',this)"><span class="mi">💪</span><span class="ml">Health</span></button>
+  <button class="mob-btn" onclick="show('travel',this)"><span class="mi">✈️</span><span class="ml">Life</span></button>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<!-- ── HOME DASHBOARD ── -->
+<div id="s-home" class="section active">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Soft Life System ✦ For the Ambitious Woman</div>
+    <div class="page-title">Dashboard</div>
+    <div class="page-quote">"A life by design begins with a decision, not a circumstance." — Diane Von Furstenberg</div>
+  </div>
+
+  <div class="card-quote" style="margin-bottom:1rem;">
+    This is not a planner. It is a decision — the decision to stop living by default and start living by design. What you build here will only be as powerful as the standard you set. Set it high and mean it.
+  </div>
+
+  <div id="welcome-banner" style="background:var(--terra-soft);border:1px solid var(--terra-light);border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;">
+    <div>
+      <div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:4px;">welcome to her era</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--ink);margin-bottom:6px;">Start by writing your future self statement →</div>
+      <div style="font-size:12px;color:var(--ink3);line-height:1.6;">Fill in each section as you go. Your data saves automatically in your browser. This is your space — make it yours.</div>
+    </div>
+    <button onclick="document.getElementById('welcome-banner').style.display='none'" style="background:none;border:none;color:var(--ink3);font-size:18px;cursor:pointer;flex-shrink:0;padding:0;line-height:1;">×</button>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+    <div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:var(--ink);" id="dash-date">Friday, March 27</div>
+      <div style="font-size:11px;color:var(--ink3);margin-top:2px;">your day starts here</div>
+    </div>
+    <div class="streak-badge" id="streak-badge">🔥 0-day streak</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">my future self</div>
+    <div class="card-title">She is who I am becoming</div>
+    <textarea class="era-input" rows="3" placeholder="Describe her. Who is she? How does she feel? How does she move through the world? Write it as if she already exists — because she does."></textarea>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-label">today's top 3</div>
+      <div class="task-row" onclick="this.classList.toggle('done')"><div class="t-box">✓</div><div><div class="t-name"><span class="editable" contenteditable="true" data-placeholder="Add your first priority..."></span></div></div></div>
+      <div class="task-row" onclick="this.classList.toggle('done')"><div class="t-box">✓</div><div><div class="t-name"><span class="editable" contenteditable="true" data-placeholder="Add your second priority..."></span></div></div></div>
+      <div class="task-row" onclick="this.classList.toggle('done')"><div class="t-box">✓</div><div><div class="t-name"><span class="editable" contenteditable="true" data-placeholder="Add your third priority..."></span></div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-label">daily habits</div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Morning pages</div></div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Hydrate 2L</div></div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Read 10 pages</div></div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Evening wind-down</div></div>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="stat"><div class="stat-val">—</div><div class="stat-label">sleep</div><div class="stat-sub">set your goal</div></div>
+    <div class="stat"><div class="stat-val">0</div><div class="stat-label">workouts</div><div class="stat-sub">this month</div></div>
+    <div class="stat"><div class="stat-val">$0</div><div class="stat-label">saved</div><div class="stat-sub">set your goal</div></div>
+  </div>
+
+  <div class="affirmation-card">
+    <div class="affirmation-text" id="daily-affirmation">"I am not behind. I am becoming. Every day I choose her, I get closer."</div>
+    <div class="affirmation-attr">today's affirmation</div>
+    <button onclick="nextAffirmation()" style="margin-top:.75rem;background:none;border:1px solid var(--terra-mid);color:var(--terra);border-radius:99px;padding:5px 14px;font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;">new affirmation</button>
+  </div>
+
+  <div class="card">
+    <div class="card-label">evening reflection</div>
+    <div style="font-size:13px;color:var(--ink3);font-style:italic;margin-bottom:8px;">What did today's version of her do that yesterday's didn't?</div>
+    <textarea class="era-input" rows="3" placeholder="Write freely. No one is judging you here."></textarea>
+    <button class="cta-btn">save today's check-in</button>
+  </div>
+</div>
+
+<!-- ── PLANNER ── -->
+<div id="s-planner" class="section">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Productivity</div>
+    <div class="page-title">Planner</div>
+    <div class="page-quote">Twenty percent of what you do generates eighty percent of what you have. Find that twenty percent. Protect it.</div>
+  </div>
+
+  <!-- TOP 3 — blank, user fills in -->
+  <div class="card">
+    <div class="card-label">today's top 3 — most important</div>
+    <div class="card-title">what must get done today</div>
+    <div class="task-row" onclick="this.classList.toggle('done')"><div class="t-box">✓</div><div><div class="t-name"><span class="editable" contenteditable="true" data-placeholder="Your most important task today..."></span></div><div class="t-meta"><span class="editable" contenteditable="true" data-placeholder="time · category"></span></div></div><span class="priority p-high">priority</span></div>
+    <div class="task-row" onclick="this.classList.toggle('done')"><div class="t-box">✓</div><div><div class="t-name"><span class="editable" contenteditable="true" data-placeholder="Your second priority..."></span></div><div class="t-meta"><span class="editable" contenteditable="true" data-placeholder="time · category"></span></div></div><span class="priority p-med">soon</span></div>
+    <div class="task-row" onclick="this.classList.toggle('done')"><div class="t-box">✓</div><div><div class="t-name"><span class="editable" contenteditable="true" data-placeholder="Your third priority..."></span></div><div class="t-meta"><span class="editable" contenteditable="true" data-placeholder="time · category"></span></div></div><span class="priority p-med">soon</span></div>
+  </div>
+
+  <!-- TASK MANAGER — fully interactive -->
+  <div class="card">
+    <div class="card-label">task manager</div>
+    <div class="card-title">everything on her plate</div>
+
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;" id="task-filter-btns">
+      <button onclick="filterTasks('all',this)" class="task-filter active-filter" style="padding:5px 13px;border-radius:99px;border:1px solid var(--terra);background:var(--terra);color:#fff;font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;">all</button>
+      <button onclick="filterTasks('Work',this)" class="task-filter" style="padding:5px 13px;border-radius:99px;border:1px solid var(--border);background:none;color:var(--ink2);font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;">work</button>
+      <button onclick="filterTasks('Personal',this)" class="task-filter" style="padding:5px 13px;border-radius:99px;border:1px solid var(--border);background:none;color:var(--ink2);font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;">personal</button>
+      <button onclick="filterTasks('Pet',this)" class="task-filter" style="padding:5px 13px;border-radius:99px;border:1px solid var(--border);background:none;color:var(--ink2);font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;">pet</button>
+      <button onclick="filterTasks('Event',this)" class="task-filter" style="padding:5px 13px;border-radius:99px;border:1px solid var(--border);background:none;color:var(--ink2);font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;">event</button>
+      <button onclick="filterTasks('Errand',this)" class="task-filter" style="padding:5px 13px;border-radius:99px;border:1px solid var(--border);background:none;color:var(--ink2);font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;">errand</button>
+    </div>
+
+    <div id="task-list">
+      <div class="task-row" data-cat="Work" onclick="toggleTask(this)"><div class="t-box">✓</div><div style="flex:1;"><div class="t-name" contenteditable="true" onclick="event.stopPropagation()">Follow up with Accountant</div><div class="t-meta" contenteditable="true" onclick="event.stopPropagation()">Work · Apr 21</div></div><span class="priority p-high">priority</span><span class="task-del" onclick="event.stopPropagation();this.parentElement.remove()" style="margin-left:8px;color:var(--ink3);cursor:pointer;font-size:14px;padding:0 4px;" title="remove">×</span></div>
+      <div class="task-row" data-cat="Work" onclick="toggleTask(this)"><div class="t-box">✓</div><div style="flex:1;"><div class="t-name" contenteditable="true" onclick="event.stopPropagation()">Research Website Themes</div><div class="t-meta" contenteditable="true" onclick="event.stopPropagation()">Work · Nov 8</div></div><span class="priority p-med">soon</span><span class="task-del" onclick="event.stopPropagation();this.parentElement.remove()" style="margin-left:8px;color:var(--ink3);cursor:pointer;font-size:14px;padding:0 4px;" title="remove">×</span></div>
+      <div class="task-row" data-cat="Work" onclick="toggleTask(this)"><div class="t-box">✓</div><div style="flex:1;"><div class="t-name" contenteditable="true" onclick="event.stopPropagation()">Set up Payroll for next quarter</div><div class="t-meta" contenteditable="true" onclick="event.stopPropagation()">Work · Nov 8</div></div><span class="priority p-med">soon</span><span class="task-del" onclick="event.stopPropagation();this.parentElement.remove()" style="margin-left:8px;color:var(--ink3);cursor:pointer;font-size:14px;padding:0 4px;" title="remove">×</span></div>
+      <div class="task-row" data-cat="Work" onclick="toggleTask(this)"><div class="t-box">✓</div><div style="flex:1;"><div class="t-name" contenteditable="true" onclick="event.stopPropagation()">Outline Course Modules</div><div class="t-meta" contenteditable="true" onclick="event.stopPropagation()">Work · Nov 10</div></div><span class="priority p-med">soon</span><span class="task-del" onclick="event.stopPropagation();this.parentElement.remove()" style="margin-left:8px;color:var(--ink3);cursor:pointer;font-size:14px;padding:0 4px;" title="remove">×</span></div>
+      <div class="task-row" data-cat="Work" onclick="toggleTask(this)"><div class="t-box">✓</div><div style="flex:1;"><div class="t-name" contenteditable="true" onclick="event.stopPropagation()">Design Business Planner Printable</div><div class="t-meta" contenteditable="true" onclick="event.stopPropagation()">Work · Nov 16</div></div><span class="priority p-med">soon</span><span class="task-del" onclick="event.stopPropagation();this.parentElement.remove()" style="margin-left:8px;color:var(--ink3);cursor:pointer;font-size:14px;padding:0 4px;" title="remove">×</span></div>
+      <div class="task-row" data-cat="Pet" onclick="toggleTask(this)"><div class="t-box">✓</div><div style="flex:1;"><div class="t-name" contenteditable="true" onclick="event.stopPropagation()">Make Vet Appointment</div><div class="t-meta" contenteditable="true" onclick="event.stopPropagation()">Pet · May 17</div></div><span class="priority p-high">priority</span><span class="task-del" onclick="event.stopPropagation();this.parentElement.remove()" style="margin-left:8px;color:var(--ink3);cursor:pointer;font-size:14px;padding:0 4px;" title="remove">×</span></div>
+      <div class="task-row" data-cat="Pet" onclick="toggleTask(this)"><div class="t-box">✓</div><div style="flex:1;"><div class="t-name" contenteditable="true" onclick="event.stopPropagation()">Heartworm & Flea Meds</div><div class="t-meta" contenteditable="true" onclick="event.stopPropagation()">Pet · May 25</div></div><span class="priority p-med">soon</span><span class="task-del" onclick="event.stopPropagation();this.parentElement.remove()" style="margin-left:8px;color:var(--ink3);cursor:pointer;font-size:14px;padding:0 4px;" title="remove">×</span></div>
+      <div class="task-row" data-cat="Event" onclick="toggleTask(this)"><div class="t-box">✓</div><div style="flex:1;"><div class="t-name" contenteditable="true" onclick="event.stopPropagation()">Bali Trip 🧘‍♀️💗</div><div class="t-meta" contenteditable="true" onclick="event.stopPropagation()">Event · Jun 20 – Jun 28</div></div><span class="priority p-med">upcoming</span><span class="task-del" onclick="event.stopPropagation();this.parentElement.remove()" style="margin-left:8px;color:var(--ink3);cursor:pointer;font-size:14px;padding:0 4px;" title="remove">×</span></div>
+      <div class="task-row" data-cat="Event" onclick="toggleTask(this)"><div class="t-box">✓</div><div style="flex:1;"><div class="t-name" contenteditable="true" onclick="event.stopPropagation()">Power Yoga Class</div><div class="t-meta" contenteditable="true" onclick="event.stopPropagation()">Event · Nov 15</div></div><span class="priority p-med">soon</span><span class="task-del" onclick="event.stopPropagation();this.parentElement.remove()" style="margin-left:8px;color:var(--ink3);cursor:pointer;font-size:14px;padding:0 4px;" title="remove">×</span></div>
+      <div class="task-row" data-cat="Personal" onclick="toggleTask(this)"><div class="t-box">✓</div><div style="flex:1;"><div class="t-name" contenteditable="true" onclick="event.stopPropagation()">Clean out closet</div><div class="t-meta" contenteditable="true" onclick="event.stopPropagation()">Personal · Nov 16</div></div><span class="priority p-med">soon</span><span class="task-del" onclick="event.stopPropagation();this.parentElement.remove()" style="margin-left:8px;color:var(--ink3);cursor:pointer;font-size:14px;padding:0 4px;" title="remove">×</span></div>
+      <div class="task-row" data-cat="Errand" onclick="toggleTask(this)"><div class="t-box">✓</div><div style="flex:1;"><div class="t-name" contenteditable="true" onclick="event.stopPropagation()">Drop off package</div><div class="t-meta" contenteditable="true" onclick="event.stopPropagation()">Errand · May 23</div></div><span class="priority p-high">priority</span><span class="task-del" onclick="event.stopPropagation();this.parentElement.remove()" style="margin-left:8px;color:var(--ink3);cursor:pointer;font-size:14px;padding:0 4px;" title="remove">×</span></div>
+      <div class="task-row" data-cat="Birthday" onclick="toggleTask(this)"><div class="t-box">✓</div><div style="flex:1;"><div class="t-name" contenteditable="true" onclick="event.stopPropagation()">Grandma turns 80 🎂</div><div class="t-meta" contenteditable="true" onclick="event.stopPropagation()">Birthday · May 20</div></div><span class="priority p-high">priority</span><span class="task-del" onclick="event.stopPropagation();this.parentElement.remove()" style="margin-left:8px;color:var(--ink3);cursor:pointer;font-size:14px;padding:0 4px;" title="remove">×</span></div>
+    </div>
+
+    <!-- ADD TASK ROW -->
+    <div style="display:flex;gap:8px;margin-top:.75rem;align-items:center;flex-wrap:wrap;">
+      <input type="text" id="new-task-name" class="era-input" placeholder="Task name..." style="flex:1;min-width:140px;padding:8px 12px;"/>
+      <input type="text" id="new-task-meta" class="era-input" placeholder="Category · date..." style="width:140px;padding:8px 12px;"/>
+      <select id="new-task-cat" style="padding:8px 10px;border:0.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--ink);background:var(--color-background-primary);cursor:pointer;">
+        <option value="Personal">Personal</option>
+        <option value="Work">Work</option>
+        <option value="Pet">Pet</option>
+        <option value="Event">Event</option>
+        <option value="Errand">Errand</option>
+        <option value="Birthday">Birthday</option>
+      </select>
+      <button onclick="addTask()" style="padding:8px 16px;background:var(--terra);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;white-space:nowrap;">+ add task</button>
+    </div>
+  </div>
+
+  <!-- WEEKLY OVERVIEW -->
+  <div class="card">
+    <div class="card-label">this week</div>
+    <div class="card-title">weekly overview</div>
+    <div class="week-grid">
+      <div class="day-col"><div class="day-name">M</div><div class="day-dot" onclick="this.classList.toggle('filled')"></div></div>
+      <div class="day-col"><div class="day-name">T</div><div class="day-dot" onclick="this.classList.toggle('filled')"></div></div>
+      <div class="day-col"><div class="day-name">W</div><div class="day-dot" onclick="this.classList.toggle('filled')"></div></div>
+      <div class="day-col"><div class="day-name">T</div><div class="day-dot" onclick="this.classList.toggle('filled')"></div></div>
+      <div class="day-col"><div class="day-name">F</div><div class="day-dot" onclick="this.classList.toggle('filled')"></div></div>
+      <div class="day-col"><div class="day-name">S</div><div class="day-dot" onclick="this.classList.toggle('filled')"></div></div>
+      <div class="day-col"><div class="day-name">S</div><div class="day-dot" onclick="this.classList.toggle('filled')"></div></div>
+    </div>
+  </div>
+
+  <!-- MONTHLY FOCUS — blank -->
+  <div class="card">
+    <div class="card-label">monthly focus</div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text"><span class="editable" contenteditable="true" data-placeholder="Add a monthly focus..."></span></div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text"><span class="editable" contenteditable="true" data-placeholder="Add a monthly focus..."></span></div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text"><span class="editable" contenteditable="true" data-placeholder="Add a monthly focus..."></span></div></div>
+    <textarea class="era-input" rows="1" placeholder="+ add a focus area..." style="margin-top:.75rem;"></textarea>
+  </div>
+</div>
+
+<!-- ── GOALS ── -->
+<div id="s-goals" class="section">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Productivity</div>
+    <div class="page-title">Goals</div>
+    <div class="page-quote">A goal without an identity behind it is just a wish with a deadline. The women who consistently achieve are those who made their desired behaviors non-negotiable expressions of who they are.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">vision prompts</div>
+    <div class="card-title">where she is going</div>
+    <label class="input-label">where do you see yourself in 3 months?</label>
+    <textarea class="era-input" rows="2" placeholder="Write your 3-month vision..." style="margin-bottom:.75rem;"></textarea>
+    <label class="input-label">where do you see yourself in 6 months?</label>
+    <textarea class="era-input" rows="2" placeholder="Write your 6-month vision..." style="margin-bottom:.75rem;"></textarea>
+    <label class="input-label">where do you see yourself in 1 year?</label>
+    <textarea class="era-input" rows="2" placeholder="Write your 1-year vision..."></textarea>
+  </div>
+
+  <div class="card">
+    <div class="card-label">my goals</div>
+    <div class="card-title">what she is working toward</div>
+    <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:.5rem;">fitness</div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">Lose 5% body fat</span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">Complete a 5K run</span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin:.75rem 0 .5rem;">nutrition</div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">Reduce sugar intake</span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">Drink 100oz of water daily</span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin:.75rem 0 .5rem;">growth</div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">Read 12 books a year</span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">Improve my Spanish</span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin:.75rem 0 .5rem;">finances</div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">Save $1,000</span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">Pay off student loans</span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <textarea class="era-input" rows="1" placeholder="+ add a goal..." style="margin-top:.75rem;"></textarea>
+  </div>
+
+  <div class="affirmation-card">
+    <div class="affirmation-text">"Set your goals high, and don't stop till you get there."</div>
+    <div class="affirmation-attr">— Bo Jackson</div>
+  </div>
+</div>
+
+<!-- ── HABITS & ROUTINES ── -->
+<div id="s-habits" class="section">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Productivity</div>
+    <div class="page-title">Habits & Routines</div>
+    <div class="page-quote">Your routines are not separate from your glow-up. They are the glow-up — repeated, refined, and compounded over time.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">morning routine</div>
+    <div class="card-title">how she starts her day</div>
+    <div class="step-row"><div class="step-num">1</div><div class="step-text">Wake up — no snooze</div><div class="step-time">6:30am</div></div>
+    <div class="step-row"><div class="step-num">2</div><div class="step-text">Hydrate + open the blinds</div><div class="step-time">6:35am</div></div>
+    <div class="step-row"><div class="step-num">3</div><div class="step-text">Morning pages (10 min)</div><div class="step-time">6:40am</div></div>
+    <div class="step-row"><div class="step-num">4</div><div class="step-text">Move — walk, yoga, or workout</div><div class="step-time">7:00am</div></div>
+    <div class="step-row"><div class="step-num">5</div><div class="step-text">Shower + full skincare routine</div><div class="step-time">7:45am</div></div>
+    <div class="step-row"><div class="step-num">6</div><div class="step-text">Protein breakfast — no phone</div><div class="step-time">8:10am</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">evening routine</div>
+    <div class="card-title">how she closes her day</div>
+    <div class="step-row"><div class="step-num">1</div><div class="step-text">Tidy space — 10-min reset</div><div class="step-time">8:30pm</div></div>
+    <div class="step-row"><div class="step-num">2</div><div class="step-text">Skincare evening routine</div><div class="step-time">9:00pm</div></div>
+    <div class="step-row"><div class="step-num">3</div><div class="step-text">Read 10 pages</div><div class="step-time">9:15pm</div></div>
+    <div class="step-row"><div class="step-num">4</div><div class="step-text">Evening journal reflection</div><div class="step-time">9:45pm</div></div>
+    <div class="step-row"><div class="step-num">5</div><div class="step-text">Lights out — no scrolling</div><div class="step-time">10:30pm</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">this week's habit tracker</div>
+    <div class="card-title">small things, compounding</div>
+    <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:.5rem;">morning</div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Wake up at 7am</div><div class="h-tag">AM</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Breakfast</div><div class="h-tag">AM</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Workout</div><div class="h-tag">AM</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Shower</div><div class="h-tag">AM</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">AM skincare routine</div><div class="h-tag">AM</div></div>
+    <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin:.75rem 0 .5rem;">evening</div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Journal</div><div class="h-tag">PM</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Meditate</div><div class="h-tag">PM</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Stretch</div><div class="h-tag">PM</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Review schedule for tomorrow</div><div class="h-tag">PM</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">PM skincare routine</div><div class="h-tag">PM</div></div>
+  </div>
+
+  <div class="card-quote">Personalize · Stay Consistent · Be Flexible — some days won't go as planned, and that is okay.</div>
+</div>
+
+<!-- ── GROWTH ── -->
+<div id="s-growth" class="section">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Mindset</div>
+    <div class="page-title">Growth</div>
+    <div class="page-quote">"Whatever makes you uncomfortable is your biggest opportunity for growth." — Bryant McGill</div>
+  </div>
+
+  <!-- GROWTH GOALS from CSV -->
+  <div class="card">
+    <div class="card-label">growth goals</div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">Read 12 books a year</span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">Improve my Spanish</span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <textarea class="era-input" rows="1" placeholder="+ add a growth goal..." style="margin-top:.75rem;"></textarea>
+  </div>
+
+  <!-- LIFE AREAS -->
+  <div class="card">
+    <div class="card-label">life areas to grow in</div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Financial intelligence</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Emotional regulation & self-trust</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Physical health & energy</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Career & creative output</div></div>
+    <textarea class="era-input" rows="1" placeholder="+ add an area..." style="margin-top:.75rem;"></textarea>
+  </div>
+
+  <!-- BOOK TRACKER from CSV: 5 real books with progress -->
+  <div class="card">
+    <div class="card-label">book tracker</div>
+    <div class="card-title">what she is reading</div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">Atomic Habits</span><span style="font-size:10px;color:var(--ink3);margin-left:6px;">Personal Growth</span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">The Four Agreements</span><span style="font-size:10px;color:var(--ink3);margin-left:6px;">Personal Growth</span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">Rich Dad Poor Dad</span><span style="font-size:10px;color:var(--ink3);margin-left:6px;">Finance</span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">12 Week Year</span><span style="font-size:10px;color:var(--ink3);margin-left:6px;">Productivity</span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">The Happiness Project</span><span style="font-size:10px;color:var(--ink3);margin-left:6px;">Creativity</span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <textarea class="era-input" rows="1" placeholder="+ add a book..." style="margin-top:.75rem;"></textarea>
+  </div>
+
+  <!-- COURSE TRACKER from CSV: 4 course slots -->
+  <div class="card">
+    <div class="card-label">course tracker</div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name"><span class="editable" contenteditable="true" data-placeholder="Add a course..."></span></span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name"><span class="editable" contenteditable="true" data-placeholder="Add a course..."></span></span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name"><span class="editable" contenteditable="true" data-placeholder="Add a course..."></span></span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name"><span class="editable" contenteditable="true" data-placeholder="Add a course..."></span></span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+  </div>
+
+  <!-- OTHER RESOURCES from CSV -->
+  <div class="card">
+    <div class="card-label">other resources</div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">The Simple Business Show <span style="font-size:11px;color:var(--ink3);">· Podcast · Business</span></div></div>
+    <textarea class="era-input" rows="1" placeholder="+ add a podcast, resource, or link..." style="margin-top:.75rem;"></textarea>
+  </div>
+
+  <!-- LEARNINGS from CSV: 5 real entries -->
+  <div class="card">
+    <div class="card-label">learnings I want to remember</div>
+    <div class="card-title">things worth keeping</div>
+    <div style="display:flex;flex-direction:column;gap:0;">
+      <div style="padding:10px 0;border-bottom:1px solid var(--border);">
+        <div style="display:flex;gap:8px;align-items:baseline;margin-bottom:3px;">
+          <span style="font-size:10px;padding:2px 8px;border-radius:99px;background:var(--terra-soft);color:var(--terra);">Anxiety</span>
+          <span style="font-size:10px;color:var(--ink3);">Mental Health · Optimal Living Daily Ep 2444</span>
+        </div>
+        <div style="font-size:13px;color:var(--ink);line-height:1.6;">You're not your anxiety. Don't make it your identity. Change the story of yourself as an anxious person.</div>
+      </div>
+      <div style="padding:10px 0;border-bottom:1px solid var(--border);">
+        <div style="display:flex;gap:8px;align-items:baseline;margin-bottom:3px;">
+          <span style="font-size:10px;padding:2px 8px;border-radius:99px;background:var(--terra-soft);color:var(--terra);">Criticism</span>
+          <span style="font-size:10px;color:var(--ink3);">Growth</span>
+        </div>
+        <div style="font-size:13px;color:var(--ink);line-height:1.6;">Don't take criticism from someone you wouldn't go to for advice.</div>
+      </div>
+      <div style="padding:10px 0;border-bottom:1px solid var(--border);">
+        <div style="display:flex;gap:8px;align-items:baseline;margin-bottom:3px;">
+          <span style="font-size:10px;padding:2px 8px;border-radius:99px;background:var(--terra-soft);color:var(--terra);">Food</span>
+          <span style="font-size:10px;color:var(--ink3);">Health · Self Observation</span>
+        </div>
+        <div style="font-size:13px;color:var(--ink);line-height:1.6;">Sugar makes me anxious — keep sugary stuff out of the house.</div>
+      </div>
+      <div style="padding:10px 0;border-bottom:1px solid var(--border);">
+        <div style="display:flex;gap:8px;align-items:baseline;margin-bottom:3px;">
+          <span style="font-size:10px;padding:2px 8px;border-radius:99px;background:var(--terra-soft);color:var(--terra);">Motivation</span>
+          <span style="font-size:10px;color:var(--ink3);">Productivity</span>
+        </div>
+        <div style="font-size:13px;color:var(--ink);line-height:1.6;">What will I feel like when I get this done? What you focus on becomes your reality.</div>
+      </div>
+      <div style="padding:10px 0;">
+        <div style="display:flex;gap:8px;align-items:baseline;margin-bottom:3px;">
+          <span style="font-size:10px;padding:2px 8px;border-radius:99px;background:var(--terra-soft);color:var(--terra);">Share</span>
+          <span style="font-size:10px;color:var(--ink3);">Personal</span>
+        </div>
+        <div style="font-size:13px;color:var(--ink);line-height:1.6;">When you learn — teach. When you get — give.</div>
+      </div>
+    </div>
+    <textarea class="era-input" rows="2" placeholder="+ add a learning, insight, or lesson..." style="margin-top:.75rem;"></textarea>
+  </div>
+</div>
+
+<!-- ── AFFIRMATIONS ── -->
+<div id="s-affirmations" class="section">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Mindset</div>
+    <div class="page-title">Affirmations</div>
+    <div class="page-quote">I am loved and I deserve to feel good.</div>
+  </div>
+
+  <div class="affirmation-card">
+    <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:.75rem;">today's affirmation</div>
+    <div class="affirmation-text" id="aff-display">"I am not behind. I am becoming. Every day I choose her, I get closer."</div>
+    <button onclick="nextAffirmation()" style="margin-top:1rem;background:none;border:1px solid var(--terra-mid);color:var(--terra);border-radius:99px;padding:6px 16px;font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;">next affirmation</button>
+  </div>
+
+  <div class="card">
+    <div class="card-label">weekly affirmation tracker</div>
+    <div class="card-title">read & check off each day</div>
+    <div style="overflow-x:auto;">
+    <table id="aff-tracker" style="width:100%;border-collapse:collapse;font-size:12.5px;">
+      <thead>
+        <tr>
+          <th style="text-align:left;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:0 0 8px;width:50%;">affirmation</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 4px 8px;text-align:center;">M</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 4px 8px;text-align:center;">T</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 4px 8px;text-align:center;">W</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 4px 8px;text-align:center;">T</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 4px 8px;text-align:center;">F</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 4px 8px;text-align:center;">S</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 4px 8px;text-align:center;">S</th>
+        </tr>
+      </thead>
+      <tbody id="aff-tbody"></tbody>
+    </table>
+    </div>
+    <textarea class="era-input" rows="1" placeholder="+ add your own affirmation..." style="margin-top:.75rem;" onkeydown="addAffRow(event,this)"></textarea>
+  </div>
+
+  <div class="card">
+    <div class="card-label">future self letter</div>
+    <div class="card-title">re-read on: ___________</div>
+    <div style="font-size:12.5px;color:var(--ink3);line-height:1.7;margin-bottom:.75rem;">Write a letter to a future version of yourself. What do you want to remember? What are you feeling? What lessons have you learned? Ask your future self how you're different now.</div>
+    <textarea class="era-input" rows="6" placeholder="Dear future me..."></textarea>
+    <button class="cta-btn" style="margin-top:.75rem;">save letter</button>
+  </div>
+
+  <div class="card">
+    <div class="card-label">note to self</div>
+    <textarea class="era-input" rows="4" placeholder="Leave yourself a note. Come back to it when you need it most."></textarea>
+  </div>
+</div>
+
+<!-- ── MINDFULNESS ── -->
+<div id="s-mindfulness" class="section">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Mindset</div>
+    <div class="page-title">Mindfulness</div>
+    <div class="page-quote">"Brilliant things happen in calm minds."</div>
+  </div>
+
+  <div class="affirmation-card">
+    <div class="affirmation-text">"The thing about meditation is: you become more and more you."</div>
+    <div class="affirmation-attr">— David Lynch</div>
+  </div>
+
+  <!-- MINDFULNESS TRACKER from CSV: Date, Meditate Y/N, Type, Yoga Y/N, Type, Length -->
+  <div class="card">
+    <div class="card-label">mindfulness tracker</div>
+    <div class="card-title">today's practice</div>
+    <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+      <thead>
+        <tr>
+          <th style="text-align:left;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:0 0 8px;">date</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 8px 8px;text-align:center;">meditate</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 8px 8px;text-align:left;">type</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 8px 8px;text-align:center;">yoga</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 0 8px;text-align:left;">length</th>
+        </tr>
+      </thead>
+      <tbody id="mindfulness-tbody"></tbody>
+    </table>
+    </div>
+    <button onclick="addMindfulnessRow()" style="margin-top:.75rem;background:none;border:1px solid var(--border);color:var(--ink2);border-radius:8px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;">+ log today's session</button>
+  </div>
+
+  <!-- MEDITATION RESOURCES (Layer 1 — keep) -->
+  <div class="card">
+    <div class="card-label">meditation resources</div>
+    <div class="card-title">guided sessions</div>
+    <div class="resource-link"><div class="resource-dot"></div>Meditations for Anxiety — City of Hope</div>
+    <div class="resource-link"><div class="resource-dot"></div>Meditations to Connect — The Mindful Movement</div>
+    <div class="resource-link"><div class="resource-dot"></div>Meditations for Better Sleep</div>
+  </div>
+
+  <!-- POSES from CSV: Name of Pose × mastered -->
+  <div class="card">
+    <div class="card-label">yoga poses to try</div>
+    <div class="card-title">her movement practice</div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:13px;">Child's pose</div><div class="h-tag">foundation</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:13px;">Cat-cow breath</div><div class="h-tag">mobility</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:13px;">Legs up the wall</div><div class="h-tag">restorative</div></div>
+    <textarea class="era-input" rows="1" placeholder="+ add a pose to try..." style="margin-top:.75rem;"></textarea>
+  </div>
+
+  <div class="affirmation-card" style="text-align:left;">
+    <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:6px;">reminder</div>
+    <div class="affirmation-text" style="font-size:16px;">I am more than my thoughts and feelings.</div>
+  </div>
+</div>
+
+<!-- ── NUTRITION ── -->
+<div id="s-nutrition" class="section">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Health</div>
+    <div class="page-title">Nutrition</div>
+  </div>
+
+  <!-- MACROS GUIDE (Layer 1 — keep always) -->
+  <div class="card">
+    <div class="card-label">macronutrients quick guide</div>
+    <div class="step-row"><div class="step-num" style="font-size:9px;">PRO</div><div class="step-text" style="font-size:13px;"><strong style="font-weight:500;">Proteins</strong> — build & repair tissues. Found in meats, dairy, legumes, quinoa.</div></div>
+    <div class="step-row"><div class="step-num" style="font-size:9px;">CAR</div><div class="step-text" style="font-size:13px;"><strong style="font-weight:500;">Carbohydrates</strong> — main energy source. Whole grains, fruits, vegetables.</div></div>
+    <div class="step-row"><div class="step-num" style="font-size:9px;">FAT</div><div class="step-text" style="font-size:13px;"><strong style="font-weight:500;">Fats</strong> — vitamin absorption, hormones. Avocados, nuts, seeds, fish.</div></div>
+  </div>
+
+  <!-- NUTRITION GOALS (from CSV: Drink 100oz Water 10%, Reduce Sugar 0%) -->
+  <div class="card">
+    <div class="card-label">nutrition goals</div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">Drink 100oz of water daily</span><span class="goal-pct" id="ng1-pct">0%</span></div><div class="prog-track"><div class="prog-fill" id="ng1-fill" style="width:0%"></div></div></div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">Reduce sugar intake</span><span class="goal-pct" id="ng2-pct">0%</span></div><div class="prog-track"><div class="prog-fill" id="ng2-fill" style="width:0%"></div></div></div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name"><span class="editable" contenteditable="true" data-placeholder="Add a nutrition goal..."></span></span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+  </div>
+
+  <!-- WEEKLY MEAL PLAN (from CSV: B/L/D structure with macros) -->
+  <div class="card">
+    <div class="card-label">this week's meal plan</div>
+    <div class="card-title">nourish her body</div>
+    <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+      <thead>
+        <tr>
+          <th style="text-align:left;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:0 0 8px;width:80px;">day</th>
+          <th style="text-align:left;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 8px 8px;">breakfast</th>
+          <th style="text-align:left;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 8px 8px;">lunch</th>
+          <th style="text-align:left;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 0 8px;">dinner</th>
+          <th style="text-align:right;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 0 8px;">cal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 0;color:var(--ink3);font-size:11px;text-transform:uppercase;letter-spacing:.06em;">Mon</td>
+          <td style="padding:8px;font-size:12.5px;color:var(--ink);">PB Pancakes</td>
+          <td style="padding:8px;font-size:12.5px;color:var(--ink);">Sesame Peanut Noodles</td>
+          <td style="padding:8px 0 8px 8px;font-size:12.5px;color:var(--ink);">Coconut Lime Rice</td>
+          <td style="padding:8px 0;font-size:12px;color:var(--terra);text-align:right;">1,700</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 0;color:var(--ink3);font-size:11px;text-transform:uppercase;letter-spacing:.06em;">Tue</td>
+          <td style="padding:8px;font-size:12.5px;color:var(--ink);">PB Pancakes</td>
+          <td style="padding:8px;font-size:12.5px;color:var(--ink);">Sesame Peanut Noodles</td>
+          <td style="padding:8px 0 8px 8px;font-size:12.5px;color:var(--ink);">Coconut Lime Rice</td>
+          <td style="padding:8px 0;font-size:12px;color:var(--terra);text-align:right;">1,700</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 0;color:var(--ink3);font-size:11px;text-transform:uppercase;letter-spacing:.06em;">Wed</td>
+          <td style="padding:8px;font-size:12.5px;color:var(--ink);">PB Pancakes</td>
+          <td style="padding:8px;font-size:12.5px;color:var(--ink);">Sesame Peanut Noodles</td>
+          <td style="padding:8px 0 8px 8px;font-size:12.5px;color:var(--ink);">Coconut Lime Rice</td>
+          <td style="padding:8px 0;font-size:12px;color:var(--terra);text-align:right;">1,700</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 0;color:var(--ink3);font-size:11px;text-transform:uppercase;letter-spacing:.06em;">Thu</td>
+          <td style="padding:8px;font-size:12.5px;color:var(--ink);">PB Pancakes</td>
+          <td style="padding:8px;font-size:12.5px;color:var(--ink);">Sesame Peanut Noodles</td>
+          <td style="padding:8px 0 8px 8px;font-size:12.5px;color:var(--ink);">Coconut Lime Rice</td>
+          <td style="padding:8px 0;font-size:12px;color:var(--terra);text-align:right;">1,700</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 0;color:var(--ink3);font-size:11px;text-transform:uppercase;letter-spacing:.06em;">Fri</td>
+          <td style="padding:8px;font-size:12.5px;color:var(--ink);">PB Pancakes</td>
+          <td style="padding:8px;font-size:12.5px;color:var(--ink);">Sesame Peanut Noodles</td>
+          <td style="padding:8px 0 8px 8px;font-size:12.5px;color:var(--ink);">Coconut Lime Rice</td>
+          <td style="padding:8px 0;font-size:12px;color:var(--terra);text-align:right;">1,700</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 0;color:var(--ink3);font-size:11px;text-transform:uppercase;letter-spacing:.06em;">Sat</td>
+          <td style="padding:8px;font-size:12.5px;color:var(--ink);">PB Pancakes</td>
+          <td style="padding:8px;font-size:12.5px;color:var(--ink);">Shrimp Mushroom Stir Fry</td>
+          <td style="padding:8px 0 8px 8px;font-size:12.5px;color:var(--ink);">Sesame Peanut Noodles</td>
+          <td style="padding:8px 0;font-size:12px;color:var(--terra);text-align:right;">1,350</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 0;color:var(--ink3);font-size:11px;text-transform:uppercase;letter-spacing:.06em;">Sun</td>
+          <td style="padding:8px;font-size:12.5px;color:var(--ink);">PB Pancakes</td>
+          <td style="padding:8px;font-size:12.5px;color:var(--ink);">Sesame Peanut Noodles</td>
+          <td style="padding:8px 0 8px 8px;font-size:12.5px;color:var(--ink);">Coconut Lime Rice</td>
+          <td style="padding:8px 0;font-size:12px;color:var(--terra);text-align:right;">1,700</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div style="font-size:11px;color:var(--ink3);margin-top:8px;">tap a meal to swap it · avg 1,643 cal/day this week</div>
+  </div>
+
+  <!-- RECIPE COLLECTION (from CSV) -->
+  <div class="card">
+    <div class="card-label">recipe collection</div>
+    <div class="card-title">her go-to meals</div>
+    <div class="resource-link" style="flex-wrap:wrap;gap:4px;">
+      <div class="resource-dot"></div>
+      <div style="flex:1;">
+        <div style="font-size:13px;color:var(--ink);">Peanut Butter Pancakes</div>
+        <div style="font-size:11px;color:var(--ink3);">Breakfast · Protein, Quick & Easy, Vegetarian · 500 cal · P:15g C:25g F:10g</div>
+      </div>
+    </div>
+    <div class="resource-link" style="flex-wrap:wrap;gap:4px;">
+      <div class="resource-dot"></div>
+      <div style="flex:1;">
+        <div style="font-size:13px;color:var(--ink);">Sesame Peanut Noodles</div>
+        <div style="font-size:11px;color:var(--ink3);">Lunch · Quick & Easy, Vegetarian · 850 cal · P:17g C:25g F:5g</div>
+      </div>
+    </div>
+    <div class="resource-link" style="flex-wrap:wrap;gap:4px;">
+      <div class="resource-dot"></div>
+      <div style="flex:1;">
+        <div style="font-size:13px;color:var(--ink);">Coconut Lime Rice</div>
+        <div style="font-size:11px;color:var(--ink3);">Dinner · Quick & Easy, Vegetarian · 350 cal · P:10g C:20g F:7g</div>
+      </div>
+    </div>
+    <div class="resource-link" style="flex-wrap:wrap;gap:4px;">
+      <div class="resource-dot"></div>
+      <div style="flex:1;">
+        <div style="font-size:13px;color:var(--ink);">Shrimp Mushroom Stir Fry</div>
+        <div style="font-size:11px;color:var(--ink3);">Dinner · Quick & Easy</div>
+      </div>
+    </div>
+    <textarea class="era-input" rows="1" placeholder="+ add a recipe..." style="margin-top:.75rem;"></textarea>
+  </div>
+
+  <!-- DRINKS & SMOOTHIES (from CSV) -->
+  <div class="card">
+    <div class="card-label">drinks & smoothie recipes</div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">Strawberry-Banana Smoothie <span style="font-size:11px;color:var(--ink3);">· Breakfast</span></div></div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">Cherry-Almond Smoothie <span style="font-size:11px;color:var(--ink3);">· Breakfast</span></div></div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">Strawberry Water <span style="font-size:11px;color:var(--ink3);">· All day</span></div></div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">Easy Mint Tea <span style="font-size:11px;color:var(--ink3);">· Evening</span></div></div>
+    <textarea class="era-input" rows="1" placeholder="+ add a drink or smoothie..." style="margin-top:.75rem;"></textarea>
+  </div>
+
+  <!-- HYDRATION TRACKER (from CSV: 8-glass daily grid Mon-Sun) -->
+  <div class="card">
+    <div class="card-label">hydration tracker · this week</div>
+    <div class="card-title">8 glasses a day</div>
+    <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;text-align:center;font-size:11px;">
+      <thead>
+        <tr>
+          <th style="text-align:left;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:0 0 8px;width:70px;">day</th>
+          <th style="font-weight:400;color:var(--ink3);padding:0 3px 8px;">1</th>
+          <th style="font-weight:400;color:var(--ink3);padding:0 3px 8px;">2</th>
+          <th style="font-weight:400;color:var(--ink3);padding:0 3px 8px;">3</th>
+          <th style="font-weight:400;color:var(--ink3);padding:0 3px 8px;">4</th>
+          <th style="font-weight:400;color:var(--ink3);padding:0 3px 8px;">5</th>
+          <th style="font-weight:400;color:var(--ink3);padding:0 3px 8px;">6</th>
+          <th style="font-weight:400;color:var(--ink3);padding:0 3px 8px;">7</th>
+          <th style="font-weight:400;color:var(--ink3);padding:0 3px 8px;">8</th>
+          <th style="font-weight:400;color:var(--ink3);padding:0 0 8px;font-size:9px;letter-spacing:.06em;text-transform:uppercase;">goal</th>
+        </tr>
+      </thead>
+      <tbody id="hydration-tbody"></tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- ── FITNESS ── -->
+<div id="s-fitness" class="section">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Health</div>
+    <div class="page-title">Fitness</div>
+  </div>
+
+  <div class="grid3">
+    <div class="stat"><div class="stat-val">0</div><div class="stat-label">workouts</div><div class="stat-sub">this month</div></div>
+    <div class="stat"><div class="stat-val">—</div><div class="stat-label">steps</div><div class="stat-sub">set your goal</div></div>
+    <div class="stat"><div class="stat-val">—</div><div class="stat-label">avg session</div><div class="stat-sub">this week</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">this week's workout</div>
+    <div class="card-title">her movement plan</div>
+    <div class="fin-row"><span class="fin-cat">Monday</span><span class="fin-amt"><span class="editable" contenteditable="true" data-placeholder="Add your workout..."></span></span></div>
+    <div class="fin-row"><span class="fin-cat">Tuesday</span><span class="fin-amt"><span class="editable" contenteditable="true" data-placeholder="Add your workout..."></span></span></div>
+    <div class="fin-row"><span class="fin-cat">Wednesday</span><span class="fin-amt"><span class="editable" contenteditable="true" data-placeholder="Add your workout..."></span></span></div>
+    <div class="fin-row"><span class="fin-cat">Thursday</span><span class="fin-amt"><span class="editable" contenteditable="true" data-placeholder="Add your workout..."></span></span></div>
+    <div class="fin-row"><span class="fin-cat">Friday</span><span class="fin-amt"><span class="editable" contenteditable="true" data-placeholder="Add your workout..."></span></span></div>
+    <div class="fin-row"><span class="fin-cat">Saturday</span><span class="fin-amt"><span class="editable" contenteditable="true" data-placeholder="Add your workout..."></span></span></div>
+    <div class="fin-row"><span class="fin-cat">Sunday</span><span class="fin-amt"><span class="editable" contenteditable="true" data-placeholder="Add your workout..."></span></span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">workout structure</div>
+    <div class="card-title">warm up → main → cool down</div>
+    <div class="step-row"><div class="step-num">W</div><div class="step-text">Warm up — dynamic stretches (10 min)</div><div class="step-time">youtube ↗</div></div>
+    <div class="step-row"><div class="step-num">M</div><div class="step-text">Main — upper body strength</div><div class="step-time">youtube ↗</div></div>
+    <div class="step-row"><div class="step-num">M</div><div class="step-text">Main — lower body burn</div><div class="step-time">youtube ↗</div></div>
+    <div class="step-row"><div class="step-num">M</div><div class="step-text">Core circuit</div><div class="step-time">youtube ↗</div></div>
+    <div class="step-row"><div class="step-num">C</div><div class="step-text">Cool down — stretch & breathe (10 min)</div><div class="step-time">youtube ↗</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">fitness goals</div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name"><span class="editable" contenteditable="true" data-placeholder="Add a fitness goal..."></span></span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name"><span class="editable" contenteditable="true" data-placeholder="Add a fitness goal..."></span></span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name"><span class="editable" contenteditable="true" data-placeholder="Add a fitness goal..."></span></span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">personal bests</div>
+    <div class="card-title">her records</div>
+    <div class="fin-row"><span class="fin-cat">30 Pushups</span><span class="fin-amt" style="color:var(--terra);">Strength · Jun 4, 2024 → next: 40</span></div>
+    <div class="fin-row"><span class="fin-cat">3 miles in under 25 min</span><span class="fin-amt" style="color:var(--terra);">Cardio · Jun 12, 2024 → next: 5K under 20</span></div>
+    <div class="fin-row"><span class="fin-cat">Mastered advanced yoga pose</span><span class="fin-amt" style="color:var(--terra);">Flexibility · Jul 3, 2024</span></div>
+    <textarea class="era-input" rows="1" placeholder="+ log a new personal best..." style="margin-top:.75rem;"></textarea>
+  </div>
+
+  <div class="card">
+    <div class="card-label">exercise library</div>
+    <div class="card-title">her go-to moves</div>
+    <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:.5rem;">cardio</div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:.75rem;">
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:var(--terra-soft);color:var(--terra);">Stair Machine</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:var(--terra-soft);color:var(--terra);">Rowing Machine</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:var(--terra-soft);color:var(--terra);">Running</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:var(--terra-soft);color:var(--terra);">Elliptical</span>
+    </div>
+    <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:.5rem;">strength · lower body</div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:.75rem;">
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#F2F0EE;color:var(--ink2);">Squats</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#F2F0EE;color:var(--ink2);">Glute Bridge</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#F2F0EE;color:var(--ink2);">Calf Raise</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#F2F0EE;color:var(--ink2);">Leg Extension</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#F2F0EE;color:var(--ink2);">Seated Leg Press</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#F2F0EE;color:var(--ink2);">Bicycle Crunches</span>
+    </div>
+    <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:.5rem;">strength · upper body</div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:.75rem;">
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#F2F0EE;color:var(--ink2);">Chest Press</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#F2F0EE;color:var(--ink2);">Lat Pull-Downs</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#F2F0EE;color:var(--ink2);">Seated Row</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#F2F0EE;color:var(--ink2);">Shoulder Press</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#F2F0EE;color:var(--ink2);">Butterfly Machine</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#F2F0EE;color:var(--ink2);">TRX Back Workout</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#F2F0EE;color:var(--ink2);">Sit-ups</span>
+    </div>
+    <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:.5rem;">classes & recovery</div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;">
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#EAF3DE;color:#3B6D11;">Beast Mode Leg Day</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#EAF3DE;color:#3B6D11;">Beast Mode Lower</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#EAF3DE;color:#3B6D11;">Upper Body & Core</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#EAF3DE;color:#3B6D11;">Hydrotherapy</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#EAF3DE;color:#3B6D11;">Massage</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#EAF3DE;color:#3B6D11;">Stretch</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#EAF3DE;color:#3B6D11;">Foam Roller</span>
+      <span style="font-size:11.5px;padding:3px 10px;border-radius:99px;background:#EAF3DE;color:#3B6D11;">Walking</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── SKINCARE ── -->
+<div id="s-skincare" class="section">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Health</div>
+    <div class="page-title">Skincare</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">skin goals</div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Hydration</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Clearing acne</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Reduce redness</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Reduce dark spots</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Even skin tone</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-label">morning routine</div>
+      <div class="skincare-step-title">step 1 — cleanse</div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Oil-based cleanser</div></div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Water-based cleanser</div></div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Toner</div></div>
+      <div class="skincare-step-title">step 2 — treat</div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Vitamin C serum</div></div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Eye cream</div></div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Moisturizer</div></div>
+      <div class="skincare-step-title">step 3 — protect</div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">SPF 50 — non-negotiable</div></div>
+    </div>
+    <div class="card">
+      <div class="card-label">evening routine</div>
+      <div class="skincare-step-title">step 1 — remove</div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Oil-based makeup remover</div></div>
+      <div class="skincare-step-title">step 2 — cleanse</div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Water-based cleanser</div></div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Exfoliator or clay mask</div></div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Hydrating toner</div></div>
+      <div class="skincare-step-title">step 3 — treat</div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Spot treatment</div></div>
+      <div class="skincare-step-title">step 4 — hydrate</div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Face oil</div></div>
+      <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Night cream</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">weekly treatments</div>
+    <div class="grid3" style="margin-top:.5rem;">
+      <div>
+        <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:.5rem;">exfoliation</div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12px;">Paula's Choice 2% BHA</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12px;">Gentle scrub</div></div>
+      </div>
+      <div>
+        <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:.5rem;">treatments</div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12px;">The Ordinary Niacinamide</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12px;">Gua sha</div></div>
+      </div>
+      <div>
+        <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:.5rem;">masks</div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12px;">Laneige Water Sleeping Mask</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12px;">Clay mask</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT INVENTORY from CSV: 7 real products -->
+  <div class="card">
+    <div class="card-label">product inventory</div>
+    <div class="card-title">what's in her routine</div>
+    <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:12px;">
+      <thead>
+        <tr>
+          <th style="text-align:left;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:0 0 8px;">product</th>
+          <th style="text-align:left;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:0 8px 8px;">type</th>
+          <th style="text-align:left;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:0 0 8px;">when</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px 0;color:var(--ink);">CeraVe Hydrating Facial Cleanser</td><td style="padding:7px 8px;color:var(--ink3);">Cleanser</td><td style="padding:7px 0;color:var(--ink3);">AM + PM</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px 0;color:var(--ink);">Thayers Rose Petal Witch Hazel</td><td style="padding:7px 8px;color:var(--ink3);">Toner</td><td style="padding:7px 0;color:var(--ink3);">AM + PM</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px 0;color:var(--ink);">The Ordinary Niacinamide</td><td style="padding:7px 8px;color:var(--ink3);">Serum</td><td style="padding:7px 0;color:var(--ink3);">AM + PM</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px 0;color:var(--ink);">Neutrogena Hydro Boost Water Gel</td><td style="padding:7px 8px;color:var(--ink3);">Moisturizer</td><td style="padding:7px 0;color:var(--ink3);">AM + PM</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px 0;color:var(--ink);">La Roche-Posay Anthelios Melt-in Milk</td><td style="padding:7px 8px;color:var(--ink3);">Sunscreen</td><td style="padding:7px 0;color:var(--ink3);">AM</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px 0;color:var(--ink);">Paula's Choice 2% BHA Exfoliant</td><td style="padding:7px 8px;color:var(--ink3);">Treatment</td><td style="padding:7px 0;color:var(--ink3);">Weekly</td></tr>
+        <tr><td style="padding:7px 0;color:var(--ink);">Laneige Water Sleeping Mask</td><td style="padding:7px 8px;color:var(--ink3);">Treatment</td><td style="padding:7px 0;color:var(--ink3);">PM / Weekly</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- SKINCARE WISHLIST from CSV: 2 real items -->
+  <div class="card">
+    <div class="card-label">skincare wishlist</div>
+    <div class="fin-row"><span class="fin-cat">Fresh Vitamin Nectar Vibrancy-Boosting Face Mask</span><span class="fin-amt">$50</span></div>
+    <div class="fin-row"><span class="fin-cat">Aztec Secret Indian Healing Clay Mask</span><span class="fin-amt">$50</span></div>
+    <textarea class="era-input" rows="1" placeholder="+ add to wishlist..." style="margin-top:.75rem;"></textarea>
+  </div>
+</div>
+
+<!-- ── SLEEP ── -->
+<div id="s-sleep" class="section">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Health</div>
+    <div class="page-title">Sleep</div>
+  </div>
+
+  <div class="grid3">
+    <div class="stat"><div class="stat-val"><span class="editable" contenteditable="true" data-placeholder="—"></span></div><div class="stat-label">last night</div><div class="stat-sub">log your hours</div></div>
+    <div class="stat"><div class="stat-val"><span class="editable" contenteditable="true" data-placeholder="—"></span></div><div class="stat-label">avg this week</div><div class="stat-sub">keep going</div></div>
+    <div class="stat"><div class="stat-val"><span class="editable" contenteditable="true" data-placeholder="—"></span></div><div class="stat-label">bedtime</div><div class="stat-sub">set your target</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">weekly sleep tracker</div>
+    <div class="card-title">her rest this week</div>
+    <div class="sleep-grid">
+      <div class="sleep-bar-wrap"><div class="sleep-bar-track"><div class="sleep-bar-fill" style="height:0%"></div></div><div class="sleep-day-label">Mon</div><div class="sleep-hours">—</div></div>
+      <div class="sleep-bar-wrap"><div class="sleep-bar-track"><div class="sleep-bar-fill" style="height:0%"></div></div><div class="sleep-day-label">Tue</div><div class="sleep-hours">—</div></div>
+      <div class="sleep-bar-wrap"><div class="sleep-bar-track"><div class="sleep-bar-fill" style="height:0%"></div></div><div class="sleep-day-label">Wed</div><div class="sleep-hours">—</div></div>
+      <div class="sleep-bar-wrap"><div class="sleep-bar-track"><div class="sleep-bar-fill" style="height:0%"></div></div><div class="sleep-day-label">Thu</div><div class="sleep-hours">—</div></div>
+      <div class="sleep-bar-wrap"><div class="sleep-bar-track"><div class="sleep-bar-fill" style="height:0%"></div></div><div class="sleep-day-label">Fri</div><div class="sleep-hours">—</div></div>
+      <div class="sleep-bar-wrap"><div class="sleep-bar-track"><div class="sleep-bar-fill" style="height:0%"></div></div><div class="sleep-day-label">Sat</div><div class="sleep-hours">—</div></div>
+      <div class="sleep-bar-wrap"><div class="sleep-bar-track"><div class="sleep-bar-fill" style="height:0%"></div></div><div class="sleep-day-label">Sun</div><div class="sleep-hours">—</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">night time checklist</div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Room at perfect temperature</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Lavender diffuser on</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Blackout curtains closed</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Phone on Do Not Disturb</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">No screens after 9:30pm</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">weekly patterns</div>
+    <label class="input-label">observed patterns or trends this week</label>
+    <textarea class="era-input" rows="2" placeholder="e.g. I sleep better when I avoid coffee after 2pm..." style="margin-bottom:.75rem;"></textarea>
+    <label class="input-label">impact on activities & energy</label>
+    <textarea class="era-input" rows="2" placeholder="e.g. Poor sleep on Thursday affected my Friday workout..."></textarea>
+  </div>
+</div>
+
+<!-- ── TRAVEL ── -->
+<div id="s-travel" class="section">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Life & Home</div>
+    <div class="page-title">Travel</div>
+    <div class="page-quote">Travel belongs in this planner not as a luxury, but as a practice in expansion. Build it in. Budget for it. Do not wait until you feel ready.</div>
+  </div>
+
+  <!-- TRIPS OVERVIEW from CSV: Las Vegas, Paris, Spain, Texas -->
+  <div class="card">
+    <div class="card-label">my trips · overview</div>
+    <div class="card-title">everywhere she has been & is going</div>
+    <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <thead>
+        <tr>
+          <th style="text-align:left;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:0 0 8px;">destination</th>
+          <th style="text-align:left;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:0 8px 8px;">dates</th>
+          <th style="text-align:left;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:0 0 8px;">status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 0;color:var(--ink);font-weight:400;">Las Vegas</td>
+          <td style="padding:8px;color:var(--ink3);font-size:12px;">Mar 24 – Mar 31, 2024</td>
+          <td style="padding:8px 0;"><span style="font-size:10px;padding:2px 9px;border-radius:99px;background:#EAF3DE;color:#3B6D11;">complete</span></td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 0;color:var(--ink);font-weight:400;">Paris 🗼</td>
+          <td style="padding:8px;color:var(--ink3);font-size:12px;">Sep 1 – Sep 8, 2024</td>
+          <td style="padding:8px 0;"><span style="font-size:10px;padding:2px 9px;border-radius:99px;background:var(--terra-soft);color:var(--terra);">upcoming</span></td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:8px 0;color:var(--ink);font-weight:400;">Spain</td>
+          <td style="padding:8px;color:var(--ink3);font-size:12px;">Sep 2 – Sep 12, 2024</td>
+          <td style="padding:8px 0;"><span style="font-size:10px;padding:2px 9px;border-radius:99px;background:var(--color-background-secondary);color:var(--ink3);">planning</span></td>
+        </tr>
+        <tr>
+          <td style="padding:8px 0;color:var(--ink);font-weight:400;">Texas</td>
+          <td style="padding:8px;color:var(--ink3);font-size:12px;">Mar 10 – Mar 31, 2025</td>
+          <td style="padding:8px 0;"><span style="font-size:10px;padding:2px 9px;border-radius:99px;background:var(--color-background-secondary);color:var(--ink3);">planning</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <textarea class="era-input" rows="1" placeholder="+ add a trip..." style="margin-top:.75rem;"></textarea>
+  </div>
+
+  <!-- TRIP DETAIL TEMPLATE from Notion Trip Details page -->
+  <div class="card">
+    <div class="card-label">trip planner</div>
+    <div class="card-title" id="trip-dest-title" style="margin-bottom:.5rem;">upcoming trip</div>
+    <input type="text" class="era-input" placeholder="Destination name..." style="margin-bottom:1rem;display:block;" oninput="document.getElementById('trip-dest-title').textContent=this.value||'upcoming trip'"/>
+
+    <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:.5rem;">to do list</div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Book my hotel</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Book my flight</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Choose travel insurance</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Create a packing list</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Buy new suitcase</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Renew passport</div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Request time off work</div></div>
+
+    <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin:.75rem 0 .5rem;">flight information</div>
+    <textarea class="era-input" rows="2" placeholder="Flight details, confirmation numbers, departure times..."></textarea>
+
+    <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin:.75rem 0 .5rem;">hotel</div>
+    <textarea class="era-input" rows="2" placeholder="Hotel name, address, confirmation number..."></textarea>
+
+    <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin:.75rem 0 .5rem;">things I want to do</div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text"><span class="editable" contenteditable="true" data-placeholder="Add something to experience..."></span></div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text"><span class="editable" contenteditable="true" data-placeholder="Add something to eat or see..."></span></div></div>
+    <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text"><span class="editable" contenteditable="true" data-placeholder="Add something to explore..."></span></div></div>
+
+    <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin:.75rem 0 .5rem;">quick notes & links</div>
+    <textarea class="era-input" rows="3" placeholder="Notes, restaurant links, useful info..."></textarea>
+  </div>
+
+  <!-- PACKING LIST (Layer 1 — keep) -->
+  <div class="card">
+    <div class="card-label">packing list</div>
+    <div class="card-title">she never forgets a thing</div>
+    <div class="pack-grid">
+      <div>
+        <div class="pack-section-title">clothes</div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Tops & t-shirts</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Workout clothes</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Dresses</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Bathing suit + cover-up</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Sandals + shoes</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Underwear + socks</div></div>
+        <div style="margin-top:1rem;" class="pack-section-title">toiletries</div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Skincare travel kit</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Sunscreen</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Toothbrush + paste</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Deodorant</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Pain reliever</div></div>
+      </div>
+      <div>
+        <div class="pack-section-title">entertainment</div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Phone + charger</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Headphones</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Journal</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Laptop + charger</div></div>
+        <div style="margin-top:1rem;" class="pack-section-title">documents</div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Passport</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Visa / paperwork</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Wallet + cards</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Travel insurance</div></div>
+        <div style="margin-top:1rem;" class="pack-section-title">other</div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Eye mask</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Ear plugs</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text" style="font-size:12.5px;">Neck pillow</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">travel journal</div>
+    <textarea class="era-input" rows="4" placeholder="Write about where you've been, what you felt, what you'll carry with you..."></textarea>
+  </div>
+</div>
+
+<!-- ── FINANCES ── -->
+<div id="s-finances" class="section">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Life & Home</div>
+    <div class="page-title">Finances</div>
+    <div class="page-quote">Financial clarity is not about restriction. It is about alignment — knowing exactly where your resources are going and deciding, intentionally, whether that is where you want them directed.</div>
+  </div>
+
+  <!-- MONTHLY OVERVIEW from CSV: Jan $3,600 income / $4,275 expenses = -$675 -->
+  <div class="card">
+    <div class="card-label">monthly overview · 12 months</div>
+    <div class="card-title">the full picture</div>
+    <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+      <thead>
+        <tr>
+          <th style="text-align:left;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:0 0 8px;">month</th>
+          <th style="text-align:right;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:0 8px 8px;">income</th>
+          <th style="text-align:right;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:0 8px 8px;">expenses</th>
+          <th style="text-align:right;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:0 0 8px;">net</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px 0;color:var(--ink);">January</td><td style="padding:7px 8px;text-align:right;color:var(--ink);">$3,600</td><td style="padding:7px 8px;text-align:right;color:var(--ink);">$4,275</td><td style="padding:7px 0;text-align:right;color:var(--terra);">-$675</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px 0;color:var(--ink);">February</td><td style="padding:7px 8px;text-align:right;color:var(--ink);">$3,450</td><td style="padding:7px 8px;text-align:right;color:var(--ink);">$975</td><td style="padding:7px 0;text-align:right;color:#3B6D11;">+$2,475</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px 0;color:var(--ink3);font-style:italic;">March</td><td style="padding:7px 8px;text-align:right;"><span class="editable" contenteditable="true" data-placeholder="$0" style="text-align:right;"></span></td><td style="padding:7px 8px;text-align:right;"><span class="editable" contenteditable="true" data-placeholder="$0" style="text-align:right;"></span></td><td style="padding:7px 0;text-align:right;"><span class="editable" contenteditable="true" data-placeholder="$0" style="text-align:right;"></span></td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px 0;color:var(--ink3);font-style:italic;">April</td><td style="padding:7px 8px;text-align:right;"><span class="editable" contenteditable="true" data-placeholder="$0" style="text-align:right;"></span></td><td style="padding:7px 8px;text-align:right;"><span class="editable" contenteditable="true" data-placeholder="$0" style="text-align:right;"></span></td><td style="padding:7px 0;text-align:right;"><span class="editable" contenteditable="true" data-placeholder="$0" style="text-align:right;"></span></td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:7px 0;color:var(--ink3);font-style:italic;">May</td><td style="padding:7px 8px;text-align:right;"><span class="editable" contenteditable="true" data-placeholder="$0" style="text-align:right;"></span></td><td style="padding:7px 8px;text-align:right;"><span class="editable" contenteditable="true" data-placeholder="$0" style="text-align:right;"></span></td><td style="padding:7px 0;text-align:right;"><span class="editable" contenteditable="true" data-placeholder="$0" style="text-align:right;"></span></td></tr>
+        <tr><td style="padding:7px 0;color:var(--ink3);font-style:italic;">Jun – Dec</td><td style="padding:7px 8px;text-align:right;"><span class="editable" contenteditable="true" data-placeholder="$0" style="text-align:right;"></span></td><td style="padding:7px 8px;text-align:right;"><span class="editable" contenteditable="true" data-placeholder="$0" style="text-align:right;"></span></td><td style="padding:7px 0;text-align:right;"><span class="editable" contenteditable="true" data-placeholder="$0" style="text-align:right;"></span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- INCOME from CSV: Corporate Job $2,950, Etsy Shop, Dog Sitting, Admin Work -->
+  <div class="card">
+    <div class="card-label">income streams</div>
+    <div class="fin-row"><span class="fin-cat">Corporate Job</span><span class="fin-amt">$2,950 / month</span></div>
+    <div class="fin-row"><span class="fin-cat">Etsy Shop</span><span class="fin-amt" style="color:var(--terra);">varies · avg $487/mo</span></div>
+    <div class="fin-row"><span class="fin-cat">Dog Sitting</span><span class="fin-amt">$50</span></div>
+    <div class="fin-row"><span class="fin-cat">Admin Work</span><span class="fin-amt">$175</span></div>
+    <div class="fin-row" style="border-top:1px solid var(--border);font-weight:500;"><span class="fin-cat">Total (avg)</span><span class="fin-amt">$3,662 / month</span></div>
+    <textarea class="era-input" rows="1" placeholder="+ add an income source..." style="margin-top:.75rem;"></textarea>
+  </div>
+
+  <!-- EXPENSES from CSV: real line items -->
+  <div class="card">
+    <div class="card-label">monthly expenses</div>
+    <div class="fin-row"><span class="fin-cat">Rent</span><span class="fin-amt">$800</span></div>
+    <div class="fin-row"><span class="fin-cat">Utilities</span><span class="fin-amt">$281 avg</span></div>
+    <div class="fin-row"><span class="fin-cat">Groceries</span><span class="fin-amt">$250</span></div>
+    <div class="fin-row"><span class="fin-cat">Health Insurance</span><span class="fin-amt">$125</span></div>
+    <div class="fin-row"><span class="fin-cat">Business Mentor</span><span class="fin-amt">$1,500</span></div>
+    <div class="fin-row"><span class="fin-cat">Home Goods</span><span class="fin-amt">$75</span></div>
+    <div class="fin-row"><span class="fin-cat">Entertainment</span><span class="fin-amt"><span class="editable" contenteditable="true" data-placeholder="add this month's amount..."></span></span></div>
+    <div class="fin-row"><span class="fin-cat">Transport</span><span class="fin-amt"><span class="editable" contenteditable="true" data-placeholder="add this month's amount..."></span></span></div>
+    <div class="fin-row" style="border-top:1px solid var(--border);font-weight:500;"><span class="fin-cat">Total</span><span class="fin-amt"><span class="editable" contenteditable="true" data-placeholder="update each month"></span></span></div>
+  </div>
+
+  <!-- FINANCIAL GOALS from CSV -->
+  <div class="card">
+    <div class="card-label">financial goals</div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">Save $1,000</span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <div class="goal-row"><div class="goal-top"><span class="goal-name">Pay off student loans</span><span class="goal-pct">0%</span></div><div class="prog-track"><div class="prog-fill" style="width:0%"></div></div></div>
+    <textarea class="era-input" rows="1" placeholder="+ add a financial goal..." style="margin-top:.75rem;"></textarea>
+  </div>
+
+  <!-- WISHLIST from CSV: Coat $200, Watch $150, Blouse & Jacket, Desk $250, skincare -->
+  <div class="card">
+    <div class="card-label">wishlist</div>
+    <div class="card-title">things she is saving for</div>
+    <div class="fin-row"><span class="fin-cat">Coat</span><span class="fin-amt">$200 · Clothing</span></div>
+    <div class="fin-row"><span class="fin-cat">Watch</span><span class="fin-amt">$150 · Clothing</span></div>
+    <div class="fin-row"><span class="fin-cat">Blouse and Jacket</span><span class="fin-amt">Clothing</span></div>
+    <div class="fin-row"><span class="fin-cat">Desk</span><span class="fin-amt">$250 · Home</span></div>
+    <div class="fin-row"><span class="fin-cat">Fresh Vitamin Nectar Face Mask</span><span class="fin-amt">$50 · Skincare</span></div>
+    <div class="fin-row"><span class="fin-cat">Aztec Secret Clay Mask</span><span class="fin-amt">$50 · Skincare</span></div>
+    <textarea class="era-input" rows="1" placeholder="+ add to wishlist..." style="margin-top:.75rem;"></textarea>
+  </div>
+</div>
+
+<!-- ── STYLE ── -->
+<div id="s-style" class="section">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Life & Home</div>
+    <div class="page-title">Style</div>
+    <div class="page-quote">An elevated life is not built only in moments of intention — it is built in the details of the everyday. The way you dress is part of that story.</div>
+  </div>
+
+  <!-- MY CLOSET from CSV: 13 Lulus items across 5 outfits -->
+  <div class="card">
+    <div class="card-label">my closet · 5 outfits</div>
+    <div class="card-title">what she wears</div>
+
+    <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:.5rem;">outfit 1</div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">Lavender Loose Knit Cardigan Sweater <span style="font-size:11px;color:var(--ink3);">· Lulus · Sweater</span></div></div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">Roaming Wild High-Waisted Straight-Leg Jeans <span style="font-size:11px;color:var(--ink3);">· Pants</span></div></div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">Canvas Slip-On Flatform Sneakers <span style="font-size:11px;color:var(--ink3);">· Lulus · Shoes</span></div></div>
+
+    <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin:.75rem 0 .5rem;">outfit 2</div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">Out Tonight Sage Green Two-Piece Jumpsuit <span style="font-size:11px;color:var(--ink3);">· Lulus · Dress</span></div></div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">Taylor Off White Ankle Strap Heels <span style="font-size:11px;color:var(--ink3);">· Shoes</span></div></div>
+
+    <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin:.75rem 0 .5rem;">outfit 3</div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">White Cotton Eyelet Short Sleeve Mini Dress <span style="font-size:11px;color:var(--ink3);">· Lulus · Dress</span></div></div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">Canvas Slip-On Flatform Sneakers <span style="font-size:11px;color:var(--ink3);">· Lulus · Shoes</span></div></div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">Agreed Gold Round Sunglasses <span style="font-size:11px;color:var(--ink3);">· Lulus · Accessory</span></div></div>
+
+    <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin:.75rem 0 .5rem;">outfit 4</div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">Chic Calling Beige Suede Trench Coat <span style="font-size:11px;color:var(--ink3);">· Lulus · Coat</span></div></div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">Taupe V-Neck Sleeveless Bodysuit <span style="font-size:11px;color:var(--ink3);">· Lulus · Top</span></div></div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">Arylee White Ankle Strap Heels <span style="font-size:11px;color:var(--ink3);">· Lulus · Shoes</span></div></div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">Dearly Dainty 14KT Gold Chain Layered Bracelet <span style="font-size:11px;color:var(--ink3);">· Lulus · Accessory</span></div></div>
+
+    <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin:.75rem 0 .5rem;">outfit 5</div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">Sage Green V-Neck Short Sleeve Tee <span style="font-size:11px;color:var(--ink3);">· Top</span></div></div>
+    <div class="resource-link"><div class="resource-dot"></div><div style="flex:1;font-size:13px;color:var(--ink);">Light Wash Distressed Denim Cutoff Shorts <span style="font-size:11px;color:var(--ink3);">· Lulus · Pants</span></div></div>
+  </div>
+
+  <!-- STYLE WISHLIST from CSV: Coat, Watch, Blouse & Jacket -->
+  <div class="card">
+    <div class="card-label">style wishlist</div>
+    <div class="fin-row"><span class="fin-cat">Coat</span><span class="fin-amt">$200</span></div>
+    <div class="fin-row"><span class="fin-cat">Watch</span><span class="fin-amt">$150</span></div>
+    <div class="fin-row"><span class="fin-cat">Blouse and Jacket</span><span class="fin-amt">TBD</span></div>
+    <textarea class="era-input" rows="1" placeholder="+ add to style wishlist..." style="margin-top:.75rem;"></textarea>
+  </div>
+
+  <!-- WEEKLY OUTFITS PLANNER -->
+  <div class="card">
+    <div class="card-label">weekly outfit planner</div>
+    <div class="card-title">what she's wearing this week</div>
+    <div class="fin-row"><span class="fin-cat">Monday</span><span class="fin-amt"><span class="editable" contenteditable="true" data-placeholder="plan your outfit..."></span></span></div>
+    <div class="fin-row"><span class="fin-cat">Tuesday</span><span class="fin-amt"><span class="editable" contenteditable="true" data-placeholder="plan your outfit..."></span></span></div>
+    <div class="fin-row"><span class="fin-cat">Wednesday</span><span class="fin-amt"><span class="editable" contenteditable="true" data-placeholder="plan your outfit..."></span></span></div>
+    <div class="fin-row"><span class="fin-cat">Thursday</span><span class="fin-amt"><span class="editable" contenteditable="true" data-placeholder="plan your outfit..."></span></span></div>
+    <div class="fin-row"><span class="fin-cat">Friday</span><span class="fin-amt"><span class="editable" contenteditable="true" data-placeholder="plan your outfit..."></span></span></div>
+    <div class="fin-row"><span class="fin-cat">Saturday</span><span class="fin-amt"><span class="editable" contenteditable="true" data-placeholder="plan your outfit..."></span></span></div>
+    <div class="fin-row"><span class="fin-cat">Sunday</span><span class="fin-amt"><span class="editable" contenteditable="true" data-placeholder="plan your outfit..."></span></span></div>
+  </div>
+</div>
+
+<!-- ── CLEANING ── -->
+<div id="s-cleaning" class="section">
+  <div class="page-header">
+    <div class="page-header-eyebrow">Life & Home</div>
+    <div class="page-title">Cleaning</div>
+    <div class="page-quote">Your environment is always communicating something to you — and to the version of yourself you are trying to become. Decide what your space reflects. Then make it reflect that.</div>
+  </div>
+
+  <div class="card-quote">Your environment is either confirming who you were or calling forward who you are becoming.</div>
+
+  <!-- DAILY TRACKER (from Notion database) -->
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-label">daily tasks · this week</div>
+    <div class="card-title">what she does every day</div>
+    <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+      <thead>
+        <tr>
+          <th style="text-align:left;font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:0 0 10px;min-width:140px;">task</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 6px 10px;text-align:center;">M</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 6px 10px;text-align:center;">T</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 6px 10px;text-align:center;">W</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 6px 10px;text-align:center;">T</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 6px 10px;text-align:center;">F</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 6px 10px;text-align:center;">S</th>
+          <th style="font-weight:400;color:var(--ink3);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:0 6px 10px;text-align:center;">S</th>
+        </tr>
+      </thead>
+      <tbody id="cleaning-tbody"></tbody>
+    </table>
+    </div>
+    <div style="margin-top:.75rem;display:flex;align-items:center;justify-content:space-between;">
+      <div style="font-size:11px;color:var(--ink3);" id="cleaning-progress">0 of 42 tasks done this week</div>
+      <button onclick="resetCleaning()" style="font-size:10px;color:var(--terra);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:.06em;">reset week</button>
+    </div>
+    <div class="prog-track" style="margin-top:6px;"><div class="prog-fill" id="cleaning-prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <!-- PERIODIC CHECKLISTS (from original Notion pages) -->
+  <div style="display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap;">
+    <button onclick="setFreq('weekly',this)" class="freq-btn" style="padding:6px 16px;border-radius:99px;border:1px solid var(--terra);background:var(--terra);color:#fff;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;">weekly</button>
+    <button onclick="setFreq('monthly',this)" class="freq-btn" style="padding:6px 16px;border-radius:99px;border:1px solid var(--border);background:none;color:var(--ink2);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;">monthly</button>
+    <button onclick="setFreq('quarterly',this)" class="freq-btn" style="padding:6px 16px;border-radius:99px;border:1px solid var(--border);background:none;color:var(--ink2);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;">quarterly</button>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-label">kitchen</div>
+      <div class="weekly-tasks">
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Clean cook top</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Clean microwave</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Wipe refrigerator</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Take out garbage</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Sweep floors</div></div>
+      </div>
+      <div class="monthly-tasks" style="display:none;">
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Deep clean refrigerator</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Organize pantry</div></div>
+      </div>
+      <div class="quarterly-tasks" style="display:none;">
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Clean out freezer</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">bathroom</div>
+      <div class="weekly-tasks">
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Sweep floors</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Wash towels</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Clean toilets</div></div>
+      </div>
+      <div class="monthly-tasks" style="display:none;">
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Wash bath mats</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Wipe down sinks</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Wipe the mirrors</div></div>
+      </div>
+      <div class="quarterly-tasks" style="display:none;">
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Clean tubs and showers</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">living room</div>
+      <div class="weekly-tasks">
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Vacuum</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Straighten + organize</div></div>
+      </div>
+      <div class="monthly-tasks" style="display:none;">
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Wash blankets</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Clean baseboards</div></div>
+      </div>
+      <div class="quarterly-tasks" style="display:none;">
+        <div style="font-size:12px;color:var(--ink3);padding:.5rem 0;font-style:italic;">Nothing scheduled quarterly.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">bedroom</div>
+      <div class="weekly-tasks">
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Vacuum</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Wash sheets</div></div>
+      </div>
+      <div class="monthly-tasks" style="display:none;">
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Declutter closet</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Wipe down surfaces</div></div>
+      </div>
+      <div class="quarterly-tasks" style="display:none;">
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Rotate mattress</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">office</div>
+      <div class="weekly-tasks">
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Wipe down desk</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Vacuum</div></div>
+      </div>
+      <div class="monthly-tasks" style="display:none;">
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Clean keyboard</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Clean monitor</div></div>
+      </div>
+      <div class="quarterly-tasks" style="display:none;">
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Organize cords</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">miscellaneous</div>
+      <div class="weekly-tasks">
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Sweep patio</div></div>
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Clean out car</div></div>
+      </div>
+      <div class="monthly-tasks" style="display:none;">
+        <div class="habit-row" onclick="this.classList.toggle('done')"><div class="h-check">✓</div><div class="h-text">Clean garage</div></div>
+      </div>
+      <div class="quarterly-tasks" style="display:none;">
+        <div style="font-size:12px;color:var(--ink3);padding:.5rem 0;font-style:italic;">Nothing scheduled quarterly.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ── TASK MANAGER ──
+function toggleTask(row) {
+  row.classList.toggle('done');
+}
+function addTask() {
+  const nameEl = document.getElementById('new-task-name');
+  const metaEl = document.getElementById('new-task-meta');
+  const catEl  = document.getElementById('new-task-cat');
+  const name = nameEl.value.trim();
+  if(!name) { nameEl.focus(); return; }
+  const meta = metaEl.value.trim() || catEl.value;
+  const cat  = catEl.value;
+  const list = document.getElementById('task-list');
+  const row  = document.createElement('div');
+  row.className = 'task-row';
+  row.dataset.cat = cat;
+  row.setAttribute('onclick','toggleTask(this)');
+  row.innerHTML = `<div class="t-box">✓</div><div style="flex:1;"><div class="t-name" contenteditable="true" onclick="event.stopPropagation()">${name}</div><div class="t-meta" contenteditable="true" onclick="event.stopPropagation()">${meta}</div></div><span class="priority p-med">soon</span><span class="task-del" onclick="event.stopPropagation();this.parentElement.remove()" style="margin-left:8px;color:var(--ink3);cursor:pointer;font-size:14px;padding:0 4px;" title="remove">×</span>`;
+  list.appendChild(row);
+  nameEl.value = '';
+  metaEl.value = '';
+  // re-apply current filter
+  const activeBtn = document.querySelector('.task-filter.active-filter') || document.querySelector('.task-filter');
+  if(activeBtn) {
+    const activeCat = activeBtn.textContent === 'all' ? 'all' : cat;
+    document.querySelectorAll('#task-list .task-row').forEach(r => {
+      r.style.display = (activeCat === 'all' || r.dataset.cat === activeCat) ? 'flex' : 'none';
+    });
+  }
+}
+function filterTasks(cat, btn) {
+  document.querySelectorAll('.task-filter').forEach(b => {
+    b.style.background = 'none';
+    b.style.color = 'var(--ink2)';
+    b.style.borderColor = 'var(--border)';
+    b.classList.remove('active-filter');
+  });
+  btn.style.background = 'var(--terra)';
+  btn.style.color = '#fff';
+  btn.style.borderColor = 'var(--terra)';
+  btn.classList.add('active-filter');
+  document.querySelectorAll('#task-list .task-row').forEach(row => {
+    row.style.display = (cat === 'all' || row.dataset.cat === cat) ? 'flex' : 'none';
+  });
+}
+
+// ── NAV ──
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item,.mob-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── AFFIRMATIONS ──
+const affirmations = [
+  '"I am not behind. I am becoming. Every day I choose her, I get closer."',
+  '"I trust myself to follow through."',
+  '"I am worthy of the life I desire."',
+  '"My consistency is creating my future."',
+  '"I attract peace, abundance, and clarity."',
+  '"She is me. I am her. The gap is just time."',
+  '"I move with intention. I rest without guilt."',
+  '"I choose myself, every single day."'
+];
+let affIdx = 0;
+function nextAffirmation() {
+  affIdx = (affIdx + 1) % affirmations.length;
+  const els = document.querySelectorAll('#daily-affirmation, #aff-display');
+  els.forEach(el => { if(el) el.textContent = affirmations[affIdx]; });
+}
+
+// ── WATER ──
+function updateWater() {
+  const filled = document.querySelectorAll('#nutrition-drops .drop.filled').length;
+  const el = document.getElementById('water-count');
+  if(el) el.textContent = filled + ' of 8 glasses';
+}
+
+// ── CLEANING FREQUENCY ──
+function setFreq(freq, btn) {
+  document.querySelectorAll('.weekly-tasks,.monthly-tasks,.quarterly-tasks').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('.' + freq + '-tasks').forEach(el => el.style.display = 'block');
+  document.querySelectorAll('.freq-btn').forEach(b => {
+    b.style.background = 'none';
+    b.style.color = 'var(--ink2)';
+    b.style.borderColor = 'var(--border)';
+  });
+  btn.style.background = 'var(--terra)';
+  btn.style.color = '#fff';
+  btn.style.borderColor = 'var(--terra)';
+}
+
+// ── MINDFULNESS TRACKER (from CSV: Date, Meditate, Type, Yoga, Type, Length) ──
+function buildMindfulnessGrid() {
+  const tbody = document.getElementById('mindfulness-tbody');
+  if(!tbody) return;
+}
+function addMindfulnessRow() {
+  const tbody = document.getElementById('mindfulness-tbody');
+  if(!tbody) return;
+  const today = new Date();
+  const dateStr = today.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td style="padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--ink3);">${dateStr}</td>
+    <td style="padding:8px;border-bottom:1px solid var(--border);text-align:center;">
+      <div onclick="this.classList.toggle('on');this.textContent=this.classList.contains('on')?'✓':'';this.style.background=this.classList.contains('on')?'var(--terra)':'';this.style.borderColor=this.classList.contains('on')?'var(--terra)':'var(--terra-mid)';this.style.color=this.classList.contains('on')?'#fff':'transparent'" style="width:20px;height:20px;border-radius:50%;border:1.5px solid var(--terra-mid);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:9px;color:transparent;cursor:pointer;transition:all .15s;"></div>
+    </td>
+    <td style="padding:8px;border-bottom:1px solid var(--border);"><input type="text" placeholder="type..." style="border:none;background:none;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--ink);width:80px;outline:none;" /></td>
+    <td style="padding:8px;border-bottom:1px solid var(--border);text-align:center;">
+      <div onclick="this.classList.toggle('on');this.textContent=this.classList.contains('on')?'✓':'';this.style.background=this.classList.contains('on')?'var(--terra)':'';this.style.borderColor=this.classList.contains('on')?'var(--terra)':'var(--terra-mid)';this.style.color=this.classList.contains('on')?'#fff':'transparent'" style="width:20px;height:20px;border-radius:50%;border:1.5px solid var(--terra-mid);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:9px;color:transparent;cursor:pointer;transition:all .15s;"></div>
+    </td>
+    <td style="padding:8px 0;border-bottom:1px solid var(--border);"><input type="text" placeholder="length..." style="border:none;background:none;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--ink);width:70px;outline:none;" /></td>`;
+  tbody.appendChild(tr);
+}
+buildMindfulnessGrid();
+
+// ── HYDRATION WEEKLY GRID (from CSV: 8-glass Mon–Sun) ──
+const hydrationDays = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+function buildHydrationGrid() {
+  const tbody = document.getElementById('hydration-tbody');
+  if(!tbody) return;
+  hydrationDays.forEach(day => {
+    const tr = document.createElement('tr');
+    const glasses = [0,1,2,3,4,5,6,7].map(g =>
+      `<td style="padding:4px 3px;border-bottom:1px solid var(--border);">
+        <div onclick="toggleHydDrop(this,'${day}')" style="width:22px;height:25px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--terra-light);border:1px solid var(--terra-mid);margin:0 auto;cursor:pointer;transition:all .15s;" data-day="${day}" data-g="${g}"></div>
+      </td>`).join('');
+    const goalCell = `<td style="padding:4px 0;border-bottom:1px solid var(--border);font-size:10px;color:var(--ink3);" id="hyd-goal-${day}">—</td>`;
+    tr.innerHTML = `<td style="padding:6px 0;border-bottom:1px solid var(--border);font-size:11px;color:var(--ink2);letter-spacing:.04em;text-transform:uppercase;">${day.slice(0,3)}</td>${glasses}${goalCell}`;
+    tbody.appendChild(tr);
+  });
+}
+function toggleHydDrop(el, day) {
+  const isOn = el.style.background === 'rgb(139, 189, 217)' || el.style.background === '#8BBDD9';
+  el.style.background = isOn ? 'var(--terra-light)' : '#8BBDD9';
+  el.style.borderColor = isOn ? 'var(--terra-mid)' : '#6AA8CC';
+  updateHydGoal(day);
+}
+function updateHydGoal(day) {
+  const drops = document.querySelectorAll(`[data-day="${day}"]`);
+  let filled = 0;
+  drops.forEach(d => { if(d.style.background === '#8BBDD9') filled++; });
+  const el = document.getElementById(`hyd-goal-${day}`);
+  if(el) {
+    el.textContent = filled >= 8 ? '✓' : `${filled}/8`;
+    el.style.color = filled >= 8 ? 'var(--terra)' : 'var(--ink3)';
+  }
+}
+buildHydrationGrid();
+
+// ── CLEANING GRID (from Notion CSV database) ──
+const cleaningTasks = [
+  'Make Bed',
+  'Fill dishwasher',
+  'Empty dishwasher',
+  'Wipe down counter',
+  'Take out trash',
+  'Declutter workspace'
+];
+const cleaningState = {};
+function buildCleaningGrid() {
+  const tbody = document.getElementById('cleaning-tbody');
+  if(!tbody) return;
+  cleaningTasks.forEach(task => {
+    cleaningState[task] = [false,false,false,false,false,false,false];
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td style="padding:7px 0;color:var(--ink);border-bottom:1px solid var(--border);font-size:13px;">${task}</td>` +
+      [0,1,2,3,4,5,6].map(d => `<td style="text-align:center;border-bottom:1px solid var(--border);padding:4px;">
+        <div onclick="toggleCell(this,'${task}',${d})" style="width:22px;height:22px;border-radius:50%;border:1.5px solid var(--terra-mid);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;cursor:pointer;transition:all .15s;"></div>
+      </td>`).join('');
+    tbody.appendChild(tr);
+  });
+}
+function toggleCell(el, task, day) {
+  cleaningState[task][day] = !cleaningState[task][day];
+  if(cleaningState[task][day]) {
+    el.style.background = 'var(--terra)';
+    el.style.borderColor = 'var(--terra)';
+    el.style.color = '#fff';
+    el.textContent = '✓';
+  } else {
+    el.style.background = '';
+    el.style.borderColor = 'var(--terra-mid)';
+    el.style.color = 'transparent';
+    el.textContent = '';
+  }
+  updateCleaningProgress();
+}
+function updateCleaningProgress() {
+  let done = 0, total = cleaningTasks.length * 7;
+  Object.values(cleaningState).forEach(days => days.forEach(v => { if(v) done++; }));
+  const pct = Math.round((done/total)*100);
+  const el = document.getElementById('cleaning-progress');
+  const fill = document.getElementById('cleaning-prog-fill');
+  if(el) el.textContent = done + ' of ' + total + ' tasks done this week';
+  if(fill) fill.style.width = pct + '%';
+}
+function resetCleaning() {
+  cleaningTasks.forEach(task => { cleaningState[task] = [false,false,false,false,false,false,false]; });
+  document.querySelectorAll('#cleaning-tbody td div').forEach(el => {
+    el.style.background = '';
+    el.style.borderColor = 'var(--terra-mid)';
+    el.style.color = 'transparent';
+    el.textContent = '';
+  });
+  updateCleaningProgress();
+}
+buildCleaningGrid();
+
+// ── AFFIRMATIONS WEEKLY GRID ──
+const affRows = [
+  'I am in the right place at the right time',
+  'I am so grateful for everything I have',
+  'I am loved for who I am',
+  'I deserve to ask for help',
+  'I trust myself to follow through',
+  'My consistency is creating my future'
+];
+function buildAffGrid() {
+  const tbody = document.getElementById('aff-tbody');
+  if(!tbody) return;
+  affRows.forEach(aff => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td style="padding:7px 0;color:var(--ink);border-bottom:1px solid var(--border);font-size:12px;line-height:1.4;">${aff}</td>` +
+      [0,1,2,3,4,5,6].map(d => `<td style="text-align:center;border-bottom:1px solid var(--border);padding:4px;">
+        <div onclick="toggleAff(this)" style="width:20px;height:20px;border-radius:50%;border:1.5px solid var(--terra-mid);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:9px;color:transparent;cursor:pointer;transition:all .15s;"></div>
+      </td>`).join('');
+    tbody.appendChild(tr);
+  });
+}
+function toggleAff(el) {
+  const on = el.style.background === 'var(--terra)';
+  el.style.background = on ? '' : 'var(--terra)';
+  el.style.borderColor = on ? 'var(--terra-mid)' : 'var(--terra)';
+  el.style.color = on ? 'transparent' : '#fff';
+  el.textContent = on ? '' : '✓';
+}
+function addAffRow(e, input) {
+  if(e.key === 'Enter' && input.value.trim()) {
+    const tbody = document.getElementById('aff-tbody');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td style="padding:7px 0;color:var(--ink);border-bottom:1px solid var(--border);font-size:12px;line-height:1.4;">${input.value.trim()}</td>` +
+      [0,1,2,3,4,5,6].map(d => `<td style="text-align:center;border-bottom:1px solid var(--border);padding:4px;">
+        <div onclick="toggleAff(this)" style="width:20px;height:20px;border-radius:50%;border:1.5px solid var(--terra-mid);margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:9px;color:transparent;cursor:pointer;transition:all .15s;"></div>
+      </td>`).join('');
+    tbody.appendChild(tr);
+    input.value = '';
+    e.preventDefault();
+  }
+}
+buildAffGrid();
+
+
+// ═══════════════════════════════════════════
+// ── PERSISTENT STORAGE (localStorage) ──────
+// ═══════════════════════════════════════════
+
+const SAVE_KEY = 'herEra_v1';
+
+// ── SAVE everything to localStorage ──
+function saveAll() {
+  const data = {};
+
+  // 1. Contenteditable fields — save by id or generated index
+  document.querySelectorAll('[contenteditable="true"]').forEach((el, i) => {
+    const id = el.id || ('ce_' + i);
+    if(!el.id) el.setAttribute('data-ce-id', id);
+    data['ce_' + id] = el.innerHTML;
+  });
+
+  // 2. Textareas
+  document.querySelectorAll('textarea').forEach((el, i) => {
+    const id = el.id || ('ta_' + i);
+    data['ta_' + id] = el.value;
+  });
+
+  // 3. Text inputs (task name, meta, etc.)
+  document.querySelectorAll('input[type="text"]').forEach((el, i) => {
+    if(el.id) data['inp_' + el.id] = el.value;
+  });
+
+  // 4. Habit rows / task rows — done state
+  document.querySelectorAll('.habit-row, .task-row').forEach((el, i) => {
+    data['row_' + i] = el.classList.contains('done');
+  });
+
+  // 5. Day dots (week overview)
+  document.querySelectorAll('.day-dot').forEach((el, i) => {
+    data['dot_' + i] = el.classList.contains('filled');
+  });
+
+  // 6. Water drops
+  document.querySelectorAll('.drop').forEach((el, i) => {
+    data['drop_' + i] = el.classList.contains('filled');
+  });
+
+  // 7. Mood/affirmation/travel pills
+  document.querySelectorAll('.era-pill, .pill').forEach((el, i) => {
+    data['pill_' + i] = el.classList.contains('on');
+  });
+
+  // 8. Cleaning grid state
+  data['cleaningState'] = JSON.stringify(cleaningState);
+
+  // 9. Task list HTML (to preserve added/deleted tasks)
+  const taskList = document.getElementById('task-list');
+  if(taskList) data['taskListHTML'] = taskList.innerHTML;
+
+  // 10. Sleep bar heights
+  document.querySelectorAll('.sleep-bar-fill').forEach((el, i) => {
+    data['sleep_' + i] = el.style.height;
+  });
+
+  // 11. Affirmation tracker table body
+  const affTbody = document.getElementById('aff-tbody');
+  if(affTbody) data['affTbodyHTML'] = affTbody.innerHTML;
+
+  // 12. Hydration tracker tbody
+  const hydTbody = document.getElementById('hydration-tbody');
+  if(hydTbody) data['hydTbodyHTML'] = hydTbody.innerHTML;
+
+  // 13. Mindfulness tracker tbody
+  const mindTbody = document.getElementById('mindfulness-tbody');
+  if(mindTbody) data['mindTbodyHTML'] = mindTbody.innerHTML;
+
+  // 14. Cleaning tracker tbody
+  const cleanTbody = document.getElementById('cleaning-tbody');
+  if(cleanTbody) data['cleanTbodyHTML'] = cleanTbody.innerHTML;
+
+  // 15. Current affirmation index
+  data['affIdx'] = affIdx;
+
+  // 16. Welcome banner dismissed
+  const banner = document.getElementById('welcome-banner');
+  if(banner) data['bannerHidden'] = banner.style.display === 'none';
+
+  localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+}
+
+// ── RESTORE everything from localStorage ──
+function restoreAll() {
+  const raw = localStorage.getItem(SAVE_KEY);
+  if(!raw) return;
+  let data;
+  try { data = JSON.parse(raw); } catch(e) { return; }
+
+  // Restore dynamic HTML first (so rows are present before restoring state)
+  if(data['taskListHTML']) {
+    const tl = document.getElementById('task-list');
+    if(tl) tl.innerHTML = data['taskListHTML'];
+  }
+  if(data['affTbodyHTML']) {
+    const tb = document.getElementById('aff-tbody');
+    if(tb) tb.innerHTML = data['affTbodyHTML'];
+  }
+  if(data['hydTbodyHTML']) {
+    const tb = document.getElementById('hydration-tbody');
+    if(tb) { tb.innerHTML = data['hydTbodyHTML']; }
+  }
+  if(data['mindTbodyHTML']) {
+    const tb = document.getElementById('mindfulness-tbody');
+    if(tb) tb.innerHTML = data['mindTbodyHTML'];
+  }
+  if(data['cleanTbodyHTML']) {
+    const tb = document.getElementById('cleaning-tbody');
+    if(tb) tb.innerHTML = data['cleanTbodyHTML'];
+  }
+
+  // Restore cleaning state object
+  if(data['cleaningState']) {
+    try {
+      const cs = JSON.parse(data['cleaningState']);
+      Object.assign(cleaningState, cs);
+    } catch(e){}
+  }
+
+  // Contenteditable
+  document.querySelectorAll('[contenteditable="true"]').forEach((el, i) => {
+    const id = el.id || el.getAttribute('data-ce-id') || ('ce_' + i);
+    const val = data['ce_' + id] || data['ce_ce_' + i];
+    if(val !== undefined) el.innerHTML = val;
+  });
+
+  // Textareas
+  document.querySelectorAll('textarea').forEach((el, i) => {
+    const id = el.id || ('ta_' + i);
+    const val = data['ta_' + id];
+    if(val !== undefined) el.value = val;
+  });
+
+  // Habit/task rows
+  document.querySelectorAll('.habit-row, .task-row').forEach((el, i) => {
+    if(data['row_' + i]) el.classList.add('done');
+    else el.classList.remove('done');
+  });
+
+  // Day dots
+  document.querySelectorAll('.day-dot').forEach((el, i) => {
+    if(data['dot_' + i]) { el.classList.add('filled'); el.textContent = '✓'; }
+    else { el.classList.remove('filled'); el.textContent = ''; }
+  });
+
+  // Water drops
+  document.querySelectorAll('.drop').forEach((el, i) => {
+    if(data['drop_' + i]) { el.classList.add('filled'); el.style.background='#8BBDD9'; el.style.borderColor='#6AA8CC'; }
+    else { el.classList.remove('filled'); el.style.background=''; el.style.borderColor=''; }
+  });
+
+  // Pills
+  document.querySelectorAll('.era-pill, .pill').forEach((el, i) => {
+    if(data['pill_' + i]) el.classList.add('on');
+    else el.classList.remove('on');
+  });
+
+  // Sleep bars
+  document.querySelectorAll('.sleep-bar-fill').forEach((el, i) => {
+    if(data['sleep_' + i]) el.style.height = data['sleep_' + i];
+  });
+
+  // Affirmation index
+  if(data['affIdx'] !== undefined) {
+    affIdx = data['affIdx'];
+    const els = document.querySelectorAll('#daily-affirmation, #aff-display');
+    els.forEach(el => { if(el) el.textContent = affirmations[affIdx]; });
+  }
+
+  // Welcome banner
+  if(data['bannerHidden']) {
+    const banner = document.getElementById('welcome-banner');
+    if(banner) banner.style.display = 'none';
+  }
+
+  // Recount water
+  updateWater();
+  updateCleaningProgress();
+}
+
+// ── AUTO-SAVE on any interaction ──
+function setupAutoSave() {
+  // Save on any click or input after a short debounce
+  let saveTimer;
+  function debounceSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveAll, 600);
+  }
+  document.addEventListener('click', debounceSave);
+  document.addEventListener('input', debounceSave);
+  document.addEventListener('keyup', debounceSave);
+  document.addEventListener('change', debounceSave);
+}
+
+// ── RESET button (for testing or buyer fresh start) ──
+function resetAll() {
+  if(confirm('This will clear all your saved data and reset the planner. Are you sure?')) {
+    localStorage.removeItem(SAVE_KEY);
+    location.reload();
+  }
+}
+
+// ── SAVED INDICATOR ──
+function showSaved() {
+  let ind = document.getElementById('save-indicator');
+  if(!ind) {
+    ind = document.createElement('div');
+    ind.id = 'save-indicator';
+    ind.style.cssText = 'position:fixed;bottom:1rem;right:1rem;background:var(--terra);color:#fff;font-size:11px;letter-spacing:.08em;padding:6px 14px;border-radius:99px;font-family:"DM Sans",sans-serif;opacity:0;transition:opacity .3s;z-index:999;pointer-events:none;';
+    ind.textContent = '✓ saved';
+    document.body.appendChild(ind);
+  }
+  ind.style.opacity = '1';
+  setTimeout(() => ind.style.opacity = '0', 1500);
+}
+
+// Patch saveAll to show indicator
+const _origSave = saveAll;
+window.saveAll = function() { _origSave(); showSaved(); };
+
+// Add reset button to sidebar
+const resetBtn = document.createElement('button');
+resetBtn.textContent = 'reset planner';
+resetBtn.onclick = resetAll;
+resetBtn.style.cssText = 'display:block;width:calc(100% - 2rem);margin:1.5rem 1rem 0;padding:7px;background:none;border:0.5px solid var(--border);border-radius:8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);cursor:pointer;font-family:"DM Sans",sans-serif;';
+const sidebar = document.querySelector('.sidebar');
+if(sidebar) sidebar.appendChild(resetBtn);
+
+// ── INIT ──
+restoreAll();
+setupAutoSave();
+
+const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const now = new Date();
+const dateStr = days[now.getDay()] + ', ' + months[now.getMonth()] + ' ' + now.getDate();
+const el = document.getElementById('dash-date');
+if(el) el.textContent = dateStr;
+</script>
+</body>
+</html>
